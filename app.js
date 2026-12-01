@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { buildBox } from './scene.js';
 import { playReveal } from './reveal.js';
-import { createSprites } from './sprites.js';
 import { initInfo, openInfo, isOpen as infoOpen } from './info.js';
 
 const $ = id => document.getElementById(id);
@@ -24,7 +23,7 @@ function fadeMusic() {                   // smooth fade toward the wanted level
   }, 40);
 }
 const duck = on => { audio.ducked = !!on; fadeMusic(); };      // a video with sound is playing -> music steps aside
-let sprites, world0, lite = false;
+let curWorld, lite = false;
 
 const setMsg = m => ($('loadMsg').textContent = m);
 let toastTimer; function toast(msg, ms = 5000) { const t = $('toast'); t.textContent = msg; show('toast'); clearTimeout(toastTimer); toastTimer = setTimeout(() => show('toast', false), ms); }
@@ -72,7 +71,11 @@ function enableTap(el, camera, world) {
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     world.root.updateMatrixWorld(true); ray.setFromCamera(ndc, camera);
     const h = ray.intersectObjects(world.hit, false)[0];
-    if (h) { const c = h.object.userData.char; world.poke(c, now()); speak(c); }
+    if (h) {
+      const u = h.object.userData;
+      if (u.char) { world.poke(u.char, now()); speak(u.char); }
+      else if (u.sprite != null) { world.sprHop(u.sprite); if (u.page) { world.dismissSprites(); setTimeout(() => openInfo(u.page, { lite }), 250); } }
+    }
   });
 }
 
@@ -113,7 +116,7 @@ async function getTargetURL() {
 // ------------------------------------------------------------------ grand reveal -> unfold -> sprites
 let revealed = false, introRunning = false;
 async function runIntro(world) {            // plays once, the first time the poster (or the preview) is ready
-  if (revealed) return; revealed = true;
+  curWorld = world; if (revealed) return; revealed = true;
   introRunning = true; world.root.visible = false; hint('');
   const wantReveal = !params.has('noreveal');
   if (wantReveal) { try { await playReveal({ isMuted: () => audio.muted }); } catch (e) { console.warn('reveal failed', e); } }
@@ -121,12 +124,11 @@ async function runIntro(world) {            // plays once, the first time the po
   const t0 = now(), dur = 1.6;
   await new Promise(res => { const step = () => { const k = Math.min(1, (now() - t0) / dur); world.setOpen(1 - Math.pow(1 - k, 3)); k < 1 ? requestAnimationFrame(step) : res(); }; step(); });
   hint('Look around — tap a character'); setTimeout(() => hint(''), 5000);
-  sprites.summon(4500);
+  world.summonSprites(4.5);
 }
 function setupUI() {
-  sprites = createSprites({ onPick: page => { sprites.dismiss(); openInfo(page, { lite }); } });
-  const hb = $('btnHelp'); hb.onclick = () => sprites.isOn() ? sprites.dismiss() : sprites.summon(0);
-  initInfo({ duck, opened: () => { sprites.dismiss(true); hb.classList.remove('on'); show('btnMute', false); }, closed: () => { hb.classList.add('on'); if (audio.music) show('btnMute'); duck(false); } });
+  const hb = $('btnHelp'); hb.onclick = () => { if (!curWorld) return; curWorld.sprOn() ? curWorld.dismissSprites() : curWorld.summonSprites(0); };
+  initInfo({ duck, opened: () => { if (curWorld) curWorld.dismissSprites(); hb.classList.remove('on'); show('btnMute', false); }, closed: () => { hb.classList.add('on'); if (audio.music) show('btnMute'); duck(false); } });
   hb.classList.add('on');
 }
 

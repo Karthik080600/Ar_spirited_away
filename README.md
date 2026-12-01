@@ -1,8 +1,8 @@
-# Spirited Away AR poster — v1.0
+# Spirited Away AR poster — v1.1
 
 Scan the framed poster → a short "grand reveal" plays → the poster becomes the back wall of a 3D room.
 Left wall = Kamaji's boiler room (helpers), right wall = the palace bridge (opponents), top = Haku loop, bottom = floor.
-After ~4.5 s six soot sprites run in carrying boards: **Click on · Director · Spirited Away · Ghibli Studio · Voice Actors · for more info**.
+After ~4.5 s six soot sprites run across the floor from the corners, stand in the middle holding boards: carrying boards: **Click on · Director · Spirited Away · Ghibli Studio · Voice Actors · for more info**.
 The four middle boards open the info pages. The ℹ button (bottom-left) calls the sprites back.
 
 ## Upload

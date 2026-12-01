@@ -206,10 +206,81 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
 
   const camLocal = new THREE.Vector3();
   let lastT = 0;
+
+  // ---- soot sprites on the floor, each holding a board. They run in from the floor corners, stand in the middle, and the boards are tappable.
+  const BOARDS = [{ t: 'Click on' }, { t: 'Director', page: 'miyazaki' }, { t: 'Spirited Away', page: 'film' }, { t: 'Ghibli Studio', page: 'studio' }, { t: 'Voice Actors', page: 'voices' }, { t: 'for more info' }];
+  const sootTex = await loadTex('assets/sprite.png');
+  const boardTex = (txt, tap) => {
+    const c = document.createElement('canvas'); c.width = 320; c.height = 150; const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, 150); g.addColorStop(0, tap ? '#fbebc0' : '#f1deb0'); g.addColorStop(1, tap ? '#e3c47c' : '#d9bd84');
+    x.fillStyle = g; x.strokeStyle = tap ? '#e8c46a' : '#6e3b1d'; x.lineWidth = 10; x.beginPath(); x.roundRect(8, 8, 304, 134, 16); x.fill(); x.stroke();
+    x.lineWidth = 3; x.strokeStyle = '#6e3b1d'; x.beginPath(); x.roundRect(18, 18, 284, 114, 10); x.stroke();
+    x.fillStyle = '#2c160c'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    let f = 54; const font = n => `700 ${n}px "Shippori Mincho",Georgia,serif`; x.font = font(f);
+    while (x.measureText(txt).width > 262 && f > 20) x.font = font(--f);
+    if (txt.includes(' ') && f < 40) { const [a, ...b] = txt.split(' '); x.font = font(46); const w = x.measureText(a + ' ' + b.join(' ')).width; if (w > 262) { x.fillText(a, 160, 58); x.fillText(b.join(' '), 160, 104); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; } }
+    x.fillText(txt, 160, 78); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  };
+  const hwAt = z => W0 / 2 + (W1 - W0) / 2 * (z / D);
+  const spriteSpots = [[-0.34, 0.8], [0, 0.8], [0.34, 0.8], [-0.34, 1.1], [0, 1.1], [0.34, 1.1]];
+  const SPR = [];
+  const sootAspect = sootTex.image.width / sootTex.image.height, SH = 0.2, BW = 0.34, BH = BW * 150 / 320;
+  BOARDS.forEach((b, i) => {
+    const g = new THREE.Group(); g.visible = false; inner.add(g);
+    const body = new THREE.Mesh(new THREE.PlaneGeometry(SH * sootAspect, SH), new THREE.MeshBasicMaterial({ map: sootTex, transparent: true, alphaTest: 0.06, toneMapped: false }));
+    body.position.y = SH / 2;
+    const stick = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.1), new THREE.MeshBasicMaterial({ color: 0x5a2e14, toneMapped: false })); stick.position.y = SH + 0.03;
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), new THREE.MeshBasicMaterial({ map: boardTex(b.t, !!b.page), transparent: true, toneMapped: false }));
+    board.position.y = SH + 0.08 + BH / 2; board.position.z = 0.004;
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.08), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+    sh.rotation.x = -Math.PI / 2 + slope; sh.position.set(0, 0.004, 0.004);
+    const pad = new THREE.Mesh(new THREE.PlaneGeometry(BW * 1.15, BH + SH + 0.12), new THREE.MeshBasicMaterial({ visible: false })); pad.position.y = (BH + SH + 0.12) / 2; pad.position.z = 0.01;
+    g.add(sh, body, stick, board, pad);
+    pad.userData.page = b.page || null; pad.userData.sprite = i;
+    SPR.push({ g, body, board, pad, i, page: b.page, state: 'off', t0: 0, from: null, to: null, dur: 2, hop: -10 });
+  });
+  let sprSched = null;
+  const cornerOf = (i) => { const z = i % 2 ? 0.1 : D; const side = i % 4 < 2 ? -1 : 1; return [side * (hwAt(z) - 0.12), z]; };
+  const hitSet = new Set(hit);
+  function sprPlace(k, x, z) { k.g.position.set(x, floorY(z), z); }
+  function summonSprites(delay = 0) {
+    sprSched = { at: lastT + delay + 0.001, dismiss: false };
+    SPR.forEach(k => { k.state = 'wait'; k.g.visible = false; hitSet.delete(k.pad); const i = hit.indexOf(k.pad); if (i >= 0) hit.splice(i, 1); });
+  }
+  function dismissSprites() {
+    sprSched = null;
+    SPR.forEach(k => { if (k.state === 'off') return; k.from = [k.g.position.x, k.g.position.z]; k.to = cornerOf(k.i); k.t0 = lastT; k.dur = 1.3; k.state = 'out'; const i = hit.indexOf(k.pad); if (i >= 0) hit.splice(i, 1); });
+  }
+  function updSprites(t, camera) {
+    if (sprSched && t >= sprSched.at) {
+      sprSched = null;
+      SPR.forEach(k => { if (k.state !== 'wait') return; k.from = cornerOf(k.i); k.to = spriteSpots[k.i]; k.t0 = t + k.i * 0.25; k.dur = 2.2 + (k.i % 3) * 0.25; k.state = 'in'; sprPlace(k, k.from[0], k.from[1]); });
+    }
+    for (const k of SPR) {
+      if (k.state === 'off' || k.state === 'wait') continue;
+      const dtk = t - k.t0;
+      if (k.state === 'in' || k.state === 'out') {
+        if (dtk < 0) { k.g.visible = false; continue; }
+        k.g.visible = true; const u = Math.min(1, dtk / k.dur), e = u * u * (3 - 2 * u);
+        const x = k.from[0] + (k.to[0] - k.from[0]) * e, z = k.from[1] + (k.to[1] - k.from[1]) * e;
+        sprPlace(k, x, z); const run = u < 1 ? Math.abs(Math.sin(dtk * 14)) * 0.05 : 0; k.g.position.y += run;
+        k.board.rotation.z = u < 1 ? Math.sin(dtk * 14) * 0.08 : 0;
+        if (u >= 1) { if (k.state === 'in') { k.state = 'on'; hit.push(k.pad); } else { k.state = 'off'; k.g.visible = false; } }
+      } else {
+        const since = t - k.hop, bounce = since >= 0 && since < 0.5 ? Math.sin(since / 0.5 * Math.PI) * 0.1 : 0;
+        sprPlace(k, k.to[0], k.to[1]); k.g.position.y += Math.abs(Math.sin(t * 2.2 + k.i)) * 0.012 + bounce;
+        k.board.rotation.z = Math.sin(t * 1.5 + k.i) * 0.03;
+      }
+      k.g.rotation.y = Math.max(-0.5, Math.min(0.5, Math.atan2(camLocal.x - k.g.position.x, Math.max(camLocal.z - k.g.position.z, 0.3))));
+    }
+  }
+  const sprHop = i => { SPR[i].hop = lastT; };
+  const sprOn = () => SPR.some(k => k.state === 'on' || k.state === 'in' || k.state === 'wait') || !!sprSched;
   function update(t, camera) {
     const dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t;
     for (const m of fxMats) m.uniforms.uT.value = t;
     for (const f of fx) f(t, dt);
+    camera.getWorldPosition(camLocal); root.worldToLocal(camLocal); updSprites(t, camera);
     for (const { lv, m } of videos) if (lv.update() && m.material.map !== lv.tex) { m.material.map = lv.tex; m.material.needsUpdate = true; }
     camera.getWorldPosition(camLocal); root.worldToLocal(camLocal);
     for (const k of chars) {
@@ -222,5 +293,5 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
   const poke = (c, t) => { const k = chars.find(k => k.c === c); if (k) k.hop = t; };
   const startVideos = () => videos.forEach(({ lv }) => lv.start());
   const setOpen = k => { inner.scale.set(1, 1, Math.max(0.001, k)); };   // 0 = folded flat onto the poster, 1 = fully open
-  return { root, inner, update, hit, poke, startVideos, setOpen };
+  return { root, inner, update, hit, poke, startVideos, setOpen, summonSprites, dismissSprites, sprHop, sprOn };
 }
