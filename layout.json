@@ -1,7 +1,7 @@
 {
   "poster": {
     "w": 1,
-    "h": 1.3947,
+    "h": 1.425,
     "img": "assets/poster_target.jpg"
   },
   "box": {
@@ -13,6 +13,7 @@
   "walls": {
     "top": {
       "img": "assets/bg_dragon_strip.jpg",
+      "video": "videos/haku_loop.mp4",
       "focus": [
         0.5,
         0.5
@@ -20,28 +21,58 @@
       "squash": 1.0
     },
     "bottom": {
-      "img": "assets/deck.jpg",
+      "img": "assets/bg_floor.jpg",
       "focus": [
         0.5,
         0.5
       ],
-      "squash": 1.14
+      "squash": 1.0
     },
     "left": {
-      "img": "assets/bg_train.jpg",
+      "img": "assets/bg_boiler.jpg",
       "focus": [
         0.5,
         0.5
       ],
-      "squash": 1.8
+      "squash": 1.0,
+      "fx": "boiler",
+      "embers": [
+        [
+          0.22,
+          0.8
+        ],
+        [
+          0.38,
+          0.36
+        ],
+        [
+          0.09,
+          0.12
+        ],
+        [
+          0.46,
+          0.19
+        ]
+      ],
+      "steam": [
+        [
+          0.28,
+          0.14
+        ],
+        [
+          0.38,
+          0.16
+        ]
+      ]
     },
     "right": {
-      "img": "assets/bg_bathhouse.jpg",
+      "img": "assets/bg_palace.jpg",
       "focus": [
         0.5,
-        0.45
+        0.47
       ],
-      "squash": 0.91
+      "squash": 0.8,
+      "fx": "palace"
     }
   },
   "music": "assets/music.mp3",
@@ -49,27 +80,27 @@
     {
       "name": "No-Face",
       "img": "assets/noface.png",
-      "h": 0.74,
-      "x": -0.64,
-      "z": 0.22,
-      "line": "…ah… ah…",
+      "h": 0.8,
+      "x": -0.62,
+      "z": 0.3,
+      "line": "\u2026ah\u2026 ah\u2026",
       "audio": "assets/voice/noface.mp3"
     },
     {
       "name": "Kamaji",
       "img": "assets/kamaji.png",
-      "h": 0.58,
-      "x": -0.8,
-      "z": 0.42,
+      "h": 0.55,
+      "x": -0.98,
+      "z": 0.45,
       "line": "Six arms, and still not enough hands!",
       "audio": "assets/voice/kamaji.mp3"
     },
     {
       "name": "Lin",
       "img": "assets/lin.png",
-      "h": 0.64,
-      "x": -0.5,
-      "z": 0.86,
+      "h": 0.66,
+      "x": -0.55,
+      "z": 1.0,
       "line": "Keep up! The bathhouse never sleeps.",
       "audio": "assets/voice/lin.mp3"
     },
@@ -77,52 +108,66 @@
       "name": "Haku",
       "img": "assets/haku_human.png",
       "h": 0.68,
-      "x": -0.95,
-      "z": 1.1,
+      "x": -1.06,
+      "z": 1.25,
       "line": "Stay close. I'll show you the way.",
       "audio": "assets/voice/haku.mp3"
     },
     {
+      "name": "Three Heads",
+      "img": "assets/heads.png",
+      "h": 0.6,
+      "x": 0.62,
+      "z": 0.28,
+      "line": "Hmph. We bounce. We watch.",
+      "audio": "assets/voice/threeheads.mp3"
+    },
+    {
+      "name": "Oshira-sama",
+      "img": "assets/oshira.png",
+      "h": 0.55,
+      "x": 1.02,
+      "z": 0.45,
+      "line": "Mmm\u2026 what a long journey.",
+      "audio": "assets/voice/oshirasama.mp3"
+    },
+    {
       "name": "Yubaba",
       "img": "assets/yubaba.png",
-      "h": 0.56,
-      "x": 0.86,
+      "h": 0.5,
+      "x": 0.84,
       "z": 0.95,
       "line": "A contract is a contract. Sign here.",
       "audio": "assets/voice/yubaba.mp3"
     },
     {
-      "name": "Oshira-sama",
-      "img": "assets/oshira.png",
-      "h": 0.58,
-      "x": 0.62,
-      "z": 0.35,
-      "line": "Mmm… what a long journey.",
-      "audio": "assets/voice/oshira.mp3"
+      "name": "Frog",
+      "img": "assets/frog.png",
+      "h": 0.3,
+      "x": 0.56,
+      "z": 0.72,
+      "line": "Gwaa! Another guest for the bathhouse.",
+      "audio": "assets/voice/frog.mp3"
     },
     {
       "name": "Boh",
       "img": "assets/boh.png",
       "h": 0.3,
-      "x": 0.52,
-      "z": 1.05,
+      "x": 0.5,
+      "z": 1.2,
       "line": "Play with me!",
       "audio": "assets/voice/boh.mp3"
     },
     {
       "name": "Yellow chick",
       "img": "assets/chick.png",
-      "h": 0.3,
-      "x": 1.08,
-      "z": 1.18,
+      "h": 0.28,
+      "x": 1.15,
+      "z": 1.25,
       "line": "Peep peep!",
-      "audio": "assets/voice/chick.mp3"
+      "audio": "assets/voice/yellowchick.mp3"
     }
   ],
-  "railing": {
-    "img": "assets/rail.png",
-    "height": 0.3
-  },
   "intro": {
     "video": "assets/intro.mp4",
     "poster": "assets/intro_poster.jpg"

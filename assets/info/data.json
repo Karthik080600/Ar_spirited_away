@@ -1,0 +1,413 @@
+{
+ "film": {
+  "intro": [
+   "Released in 2001, Spirited Away is a Japanese animated fantasy film written and directed by Hayao Miyazaki and produced by Studio Ghibli. It follows a young girl who unexpectedly enters a world inhabited by spirits and must find the courage to survive there. The film is loved for its imaginative setting, emotional storytelling and the way it treats a child's fears and growth with real warmth and seriousness."
+  ],
+  "synopsis": [
+   "Ten-year-old Chihiro is travelling with her parents to their new home when they take a wrong turn and discover what appears to be an abandoned town. Her parents begin eating food from an empty stall and are mysteriously transformed into pigs. As night falls, the town fills with spirits, and Chihiro finds herself trapped in a strange world with no easy way home.",
+   "With help from a mysterious boy named Haku, Chihiro gets a job at a grand bathhouse run by the powerful witch Yubaba. Yubaba takes away part of her name and calls her Sen. While working among spirits and unusual creatures, Chihiro faces frightening situations, meets unexpected allies and learns to stand up for herself. Her journey becomes a search to save her parents, remember who she is and find her way back to the human world."
+  ],
+  "themes": [
+   "At its heart, Spirited Away is a coming-of-age story. Chihiro begins as a nervous child who depends on her parents, but gradually becomes responsible, brave and thoughtful. The film also explores identity and memory through the importance of names, and it questions greed through the behaviour of characters who become obsessed with food, gold or power. Its spirit world draws on Japanese folklore and Shinto ideas, while also reflecting concerns about consumerism, work, respect for nature and the value of kindness."
+  ],
+  "animation": [
+   "One of the film's greatest strengths is how lived-in its world feels. The bathhouse is filled with busy workers, tiny details, strange visitors and distinct spaces, making it feel like a place that exists beyond the scenes we see. Rich hand-drawn backgrounds, expressive character animation, carefully observed movement and striking changes in light and atmosphere create a world that feels both magical and believable. The quiet moments are just as memorable as the fantastical ones."
+  ],
+  "awards": [
+   "Spirited Away received major recognition in Japan and internationally. Its best-known honours include the Academy Award for Best Animated Feature at the 75th Academy Awards in 2003 and the Golden Bear at the 2002 Berlin International Film Festival, which it shared with Bloody Sunday. It also received several Annie Awards and other international film honours. Award databases count wins and nominations differently as records are updated; an earlier IMDb tally recorded 58 wins and 31 nominations, so that figure should be understood as a database snapshot rather than a permanent official total.",
+   "The film was also a major box-office success. It became the highest-grossing film in Japanese history at the time and held that position for almost two decades, until 2020. Its worldwide gross is commonly reported at around US$395--396 million, depending on the source and reporting date."
+  ],
+  "influence": [
+   "The film helped bring Japanese animation to a much wider international audience. Its Academy Award win showed that an animated film made outside the major Hollywood system could receive the industry's highest-profile recognition, while the Berlin Golden Bear placed it firmly in the world of international cinema. Its success encouraged more viewers and distributors to take anime seriously as cinema for audiences of different ages, rather than treating animation as entertainment only for children.",
+   "Its influence is also visible in the way it blends local cultural detail with themes that audiences everywhere can understand. The film does not explain every spirit or mystery; instead, it invites viewers to experience the world through Chihiro's eyes. That confidence in visual storytelling, atmosphere and emotional subtlety helped make the film a lasting reference point for animated filmmaking around the world."
+  ],
+  "facts": [
+   [
+    "Release",
+    "20 July 2001"
+   ],
+   [
+    "Director / Writer",
+    "Hayao Miyazaki"
+   ],
+   [
+    "Studio",
+    "Studio Ghibli"
+   ],
+   [
+    "Country",
+    "Japan"
+   ],
+   [
+    "Runtime",
+    "125 minutes"
+   ],
+   [
+    "Original title",
+    "Sen to Chihiro no Kamikakushi"
+   ]
+  ],
+  "chars": [
+   {
+    "name": "Chihiro Ogino (Sen)",
+    "img": "assets/info/film/image3.jpg",
+    "text": "Chihiro is a ten-year-old girl who is frightened and uncertain when she first enters the spirit world. After her parents are transformed, she has to work at Yubaba's bathhouse and learn to rely on herself. Her kindness, determination and growing confidence help her face challenges without losing her sense of who she is."
+   },
+   {
+    "name": "Haku",
+    "img": "assets/info/film/image4.jpg",
+    "text": "Haku is a mysterious boy who works for Yubaba and becomes Chihiro's guide and protector. He helps her survive in the spirit world, although he is also trapped by Yubaba's control. His true identity is connected to a river from Chihiro's childhood, making memory and identity central to his story."
+   },
+   {
+    "name": "Yubaba",
+    "img": "assets/info/film/image5.jpg",
+    "text": "Yubaba is the powerful witch who owns and manages the bathhouse. She is strict, intimidating and obsessed with control, often using contracts and the theft of names to keep workers under her authority. Although she can be cruel, her fierce attachment to her baby shows that she is more complicated than a simple villain."
+   },
+   {
+    "name": "Zeniba",
+    "img": "assets/info/film/image6.jpg",
+    "text": "Zeniba is Yubaba's twin sister. She first appears threatening, but Chihiro discovers that she is warm, patient and welcoming. Her quiet home offers a contrast to the busy bathhouse, and she helps Chihiro understand that people are not always what they first appear to be."
+   },
+   {
+    "name": "No-Face (Kaonashi)",
+    "img": "assets/info/film/image7.jpg",
+    "text": "No-Face is a quiet, masked spirit who initially seems lonely and harmless. Inside the bathhouse, he begins to absorb the greed around him and becomes destructive when he tries to gain attention with gold. Chihiro's calm treatment helps him return to a gentler state, showing how a person's surroundings can shape behaviour."
+   },
+   {
+    "name": "Lin",
+    "img": "assets/info/film/image8.jpg",
+    "text": "Lin is a practical and outspoken worker at the bathhouse. Although she is initially surprised by Chihiro, she becomes one of the girl's strongest allies and helps her understand how to survive at work. Her tough exterior hides a caring nature, and she treats Chihiro almost like a younger sister."
+   },
+   {
+    "name": "Kamaji",
+    "img": "assets/info/film/image9.jpg",
+    "text": "Kamaji is the many-armed boiler man who keeps the bathhouse's heating system running with the help of soot sprites. He seems gruff at first, but he shows compassion when Chihiro asks him for help. By giving her a chance and connecting her with Lin, he becomes one of the first people in the spirit world to support her."
+   }
+  ],
+  "sources": []
+ },
+ "miyazaki": {
+  "paras": [
+   "Hayao Miyazaki is a famous Japanese animator, filmmaker, screenwriter, and co-founder of Studio Ghibli. He was born on January 5, 1941, and is considered one of the most influential animation filmmakers in the world. He is best known for creating beautiful hand-drawn animated films filled with fantasy, magical worlds, nature, and emotional storytelling. His movies often explore themes such as friendship, childhood, love, war, environmental protection, and humanity. His animation style is known for its detailed backgrounds, expressive characters, smooth movements, and imaginative environments. His unique storytelling and artistic style have inspired generations of animators and filmmakers around the world.",
+   "Hayao Miyazaki has created several famous animated films that are loved by audiences around the world. Some of his most well-known works include Spirited Away, My Neighbor Totoro, Howl's Moving Castle, Princess Mononoke, Kiki's Delivery Service, and Ponyo. His film Spirited Away won the Academy Award for Best Animated Feature in 2003. His films are known for their beautiful hand-drawn animation, magical storytelling, memorable characters, and meaningful messages about nature, friendship, courage, and life. His work has made a major contribution to the world of animation and continues to inspire artists and filmmakers.",
+   "Hayao Miyazaki's idea for Spirited Away came from his desire to create a meaningful film for young girls, especially around the age of 10. He was inspired by five young girls who were daughters of his friends and wanted to create a story that they could relate to. He wanted to show that an ordinary girl could become the hero of a story without having any special powers. This idea led to the creation of Spirited Away, a Japanese animated fantasy film released in 2001 and produced by Studio Ghibli. The film tells the story of a 10-year-old girl named Chihiro, who enters a mysterious world filled with spirits, witches and magical creatures. When her parents are transformed into pigs, Chihiro must find a way to save them. She begins working in a magical bathhouse run by a witch named Yubaba, where she faces different challenges and slowly becomes more confident, brave and independent.",
+   "Miyazaki also took inspiration from traditional Japanese culture, folklore, spirits, old buildings and public bathhouses to create the magical world of the film. Through Chihiro's journey, he explores themes such as childhood, courage, friendship, identity, greed, personal growth and environmental protection. The film was created using traditional hand-drawn animation combined with digital technology. Miyazaki developed the story through storyboards, while artists carefully designed the characters, backgrounds and environments. Individual frames were drawn by hand to create natural movements and expressions, while digital technology was used for colouring and certain visual effects. The film took approximately three years to complete. Its detailed backgrounds, beautiful colours, imaginative creatures and expressive characters make the animation unique. Spirited Away received worldwide recognition and won the Academy Award for Best Animated Feature in 2003. Overall, the film is more than a fantasy adventure; it is a meaningful story about growing up, discovering one's identity and finding the courage to face life's challenges.",
+   "Spirited Away had a major impact on the global animation industry by bringing Japanese animation to worldwide audiences and showing that animated films could tell deep, meaningful stories. It inspired many filmmakers and animators through its creativity, hand-drawn animation and storytelling. The film won several prestigious awards, including the Academy Award for Best Animated Feature (2003), the Golden Bear at the Berlin International Film Festival (2002) and the Japan Academy Prize for Picture of the Year (2002). It also received worldwide recognition for its artistic style, cultural themes and emotional storytelling."
+  ]
+ },
+ "studio": {
+  "intro": [
+   "Studio Ghibli is a world-famous Japanese animation film studio founded on 15 June 1985 in Tokyo, Japan. It was established by three important people: Hayao Miyazaki, Isao Takahata and Toshio Suzuki, with financial support from Tokuma Shoten.",
+   "Studio Ghibli became famous for its beautifully hand-drawn animation, imaginative storytelling, memorable characters and emotionally meaningful films. Unlike animation studios that focus mainly on comedy or entertainment, Ghibli explores deeper subjects such as childhood, love, loneliness, nature, war, identity, family and growing up."
+  ],
+  "founders": [
+   {
+    "key": "miyazaki",
+    "name": "Hayao Miyazaki — The Creative Visionary",
+    "role": "Co-founder, director, animator, screenwriter and creative visionary.",
+    "paras": [
+     "Hayao Miyazaki is the most internationally recognised personality associated with Studio Ghibli. Before founding the studio, he worked at Toei Animation, where he developed his skills in animation, character design and filmmaking. He collaborated with Isao Takahata on several projects, developing a shared interest in creating meaningful animated films.",
+     "Miyazaki wanted animation to be more than simple entertainment. He believed animated films could communicate deep human emotions, explore social issues and create imaginative worlds that audiences could connect with.",
+     "Hayao Miyazaki established Studio Ghibli's distinctive hand-drawn animation style, creating imaginative worlds and memorable characters, especially strong and independent female protagonists. His films explore themes such as nature, war, love and humanity. His famous works include My Neighbor Totoro, Spirited Away, Howl's Moving Castle and Princess Mononoke, which helped make Studio Ghibli internationally recognised."
+    ],
+    "img": "assets/info/people/miyazaki.jpg"
+   },
+   {
+    "key": "takahata",
+    "name": "Isao Takahata — The Realistic Storyteller",
+    "role": "Co-founder, film director, screenwriter and storyteller.",
+    "paras": [
+     "Isao Takahata was a co-founder of Studio Ghibli who studied French literature at the University of Tokyo and joined Toei Animation in 1959. He worked closely with Hayao Miyazaki but followed a different filmmaking style, focusing on realistic human experiences, emotions, history and social issues rather than fantasy. He explored themes such as war, poverty, childhood, family struggles and personal memories. His major contributions included introducing realistic and emotionally powerful storytelling, addressing serious social issues through animation, experimenting with different animation techniques and expanding Studio Ghibli's identity beyond fantasy and adventure. He helped balance Miyazaki's imaginative style with realistic storytelling."
+    ],
+    "works": [
+     "Grave of the Fireflies (1988)",
+     "Only Yesterday (1991)",
+     "Pom Poko (1994)",
+     "The Tale of the Princess Kaguya (2013)"
+    ],
+    "img": "assets/info/people/takahata.jpg"
+   },
+   {
+    "key": "suzuki",
+    "name": "Toshio Suzuki — The Producer and Business Mind",
+    "role": "Co-founder, producer and business leader.",
+    "paras": [
+     "Unlike Miyazaki and Takahata, Toshio Suzuki was not primarily an animator or film director. He was a journalist and editor who worked for the publishing company Tokuma Shoten.He became familiar with Miyazaki's work through the animation magazine Animage, where he eventually became editor-in-chief.",
+     "He recognised Miyazaki and Takahata's creative potential and helped bring their filmmaking ambitions together.",
+     "Toshio Suzuki was a co-founder of Studio Ghibli who played a major role in its management and success. He helped establish the studio in 1985, arranged financial support and production resources, managed film production and business operations, and promoted its films to wider audiences. Working closely with Hayao Miyazaki and Isao Takahata, he helped turn their creative ideas into successful films and became the producer of almost all Ghibli theatrical releases after joining full-time in 1989. His famous works as a producer include Spirited Away, My Neighbor Totoro, Princess Mononoke and Howl's Moving Castle."
+    ],
+    "img": "assets/info/people/suzuki.jpg"
+   }
+  ],
+  "closing": "Hayao Miyazaki, Isao Takahata and Toshio Suzuki each played an important role in making Studio Ghibli successful. Miyazaki and Takahata brought creative vision, storytelling and unique animation styles, while Suzuki managed production, finances and promotion. Together, their creativity, teamwork and dedication helped Studio Ghibli become one of the world's most respected animation studios.",
+  "group": "assets/info/people/founders.jpg"
+ },
+ "jp": [
+  {
+   "n": 1,
+   "name": "Rumi Hiiragi",
+   "char": "Chihiro Ogino / Sen",
+   "help": "She gave Chihiro a natural, innocent and emotional voice. Her performance showed Chihiro's fear, courage and growth throughout the story.",
+   "pop": "Rumi Hiiragi became widely recognized after voicing Chihiro, the central character in Studio Ghibli's internationally celebrated Spirited Away. This role remains the defining performance of her career and introduced her to audiences far beyond Japan. Her later Ghibli roles in Ponyo and From Up on Poppy Hill strengthened her association with the studio. Her public recognition is especially strong among animation and Ghibli fans, rather than being based mainly on live-action movie stardom.",
+   "works": [
+    "Ponyo",
+    "From Up on Poppy Hill",
+    "Suzuran"
+   ],
+   "portrait": "image1.jpg",
+   "posters": [
+    "image2.jpg",
+    "image3.jpg"
+   ],
+   "captions": [
+    "Ponyo",
+    "From Up on Poppy Hill"
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Miyu Irino",
+   "char": "Haku",
+   "help": "He used a calm, gentle and mysterious voice to make Haku sound caring and protective.",
+   "pop": "Miyu Irino is a highly recognizable voice actor among modern anime audiences, with a career spanning film, television anime and music. Haku in Spirited Away was an early major screen role, while Shoya Ishida in A Silent Voice became another especially prominent performance. His role as Kōshi Sugawara in Haikyu!! also connects him with a major sports-anime audience. His stardom is strongest in the anime and voice-acting world, supported by several popular franchises rather than one single role.",
+   "works": [
+    "A Silent Voice",
+    "The Garden of Words",
+    "Haikyu!!"
+   ],
+   "portrait": "image4.jpg",
+   "posters": [
+    "image5.jpg",
+    "image6.jpg"
+   ],
+   "captions": [
+    "A Silent Voice",
+    "Haikyu!!"
+   ]
+  },
+  {
+   "n": 3,
+   "name": "Mari Natsuki",
+   "char": "Yubaba and Zeniba",
+   "help": "She used a powerful, deep and expressive voice to make Yubaba sound strict and frightening, while giving Zeniba a warmer personality.",
+   "pop": "Mari Natsuki is an established Japanese entertainer whose career extends across acting, singing, dance and theatre. Her performance as Yubaba and Zeniba in Spirited Away is one of her best-known voice roles, giving her recognition among international Ghibli audiences. Her film and stage career has also earned major professional recognition, including the Japan Academy Prize for Best Supporting Actress. Sakuran and her wider screen and theatre work show that her reputation is broader than animation alone.",
+   "works": [
+    "Onimasa",
+    "Sakuran",
+    "Isle of Dogs"
+   ],
+   "portrait": "image7.jpg",
+   "posters": [
+    "image8.jpg",
+    "image9.jpg"
+   ],
+   "captions": [
+    "Sakuran",
+    "Isle of Dogs"
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Takashi Naito",
+   "char": "Akio Ogino (Chihiro's father)",
+   "help": "He used a relaxed and confident voice to represent Chihiro's father.",
+   "pop": "Takashi Naito is a respected Japanese character actor known for working in both mainstream productions and acclaimed art-house cinema. His performances in Merry Christmas, Mr. Lawrence, Maborosi and After Life connect him with films recognized by international audiences and critics. He also continued voice work in Studio Ghibli productions, including Spirited Away and From Up on Poppy Hill. His reputation is best described as that of an experienced, respected actor rather than a celebrity whose fame depends on one blockbuster role.",
+   "works": [
+    "Merry Christmas, Mr. Lawrence",
+    "Maborosi",
+    "After Life"
+   ],
+   "portrait": "image10.jpg",
+   "posters": [
+    "image11.jpg",
+    "image12.jpg"
+   ],
+   "captions": [
+    "Merry Christmas, Mr. Lawrence",
+    "Maborosi"
+   ]
+  },
+  {
+   "n": 5,
+   "name": "Yasuko Sawaguchi",
+   "char": "Yuko Ogino (Chihiro's mother)",
+   "help": "She used a soft and natural voice to portray a caring mother.",
+   "pop": "Yasuko Sawaguchi became a prominent Japanese actress after winning Toho's first Cinderella audition in 1984. Her role as Naoko in The Return of Godzilla brought her major visibility, and she later built a long-running career in Japanese film and television. She is also known among kaiju-film fans for Godzilla vs. Biollante and among fantasy-film audiences for Princess from the Moon. Her voice role as Chihiro's mother in Spirited Away adds an important animation credit to a career best known for live-action work.",
+   "works": [
+    "Godzilla (1984)",
+    "Princess from the Moon",
+    "Kasouken no Onna (TV series)"
+   ],
+   "portrait": "image13.jpg",
+   "posters": [
+    "image14.jpg",
+    "image15.jpg"
+   ],
+   "captions": [
+    "Princess from the Moon",
+    "Taketori Monogatari"
+   ]
+  },
+  {
+   "n": 6,
+   "name": "Tsunehiko Kamijo",
+   "char": "Chichiyaku (a senior bathhouse official)",
+   "help": "He used a mature, authoritative voice that suited Chichiyaku's position as a senior bathhouse official.",
+   "pop": "Tsunehiko Kamijō was a veteran Japanese singer and actor whose career crossed music, live-action film and animation. His voice role as Chichiyaku in Spirited Away, alongside his performances in Princess Mononoke and Porco Rosso, connects him with three internationally recognized Studio Ghibli productions. He is best described as an established character performer rather than a celebrity voice actor whose fame rests on one leading role. His contribution is part of the experienced supporting cast that gives the bathhouse world its distinct personality.",
+   "works": [
+    "Princess Mononoke",
+    "Porco Rosso",
+    "Kinpachi-sensei"
+   ],
+   "portrait": "image16.jpg",
+   "posters": [
+    "image17.jpg",
+    "image18.jpg"
+   ],
+   "captions": [
+    "Princess Mononoke",
+    "Porco Rosso"
+   ]
+  },
+  {
+   "n": 7,
+   "name": "Takehiko Ono",
+   "char": "Aniyaku (assistant manager)",
+   "help": "He used a firm and serious voice to portray the assistant manager.",
+   "pop": "Takehiko Ono is a veteran Japanese actor with a long career in film and television. He voiced Aniyaku in Spirited Away and is widely associated with the Bayside Shakedown franchise, in which he played Kengo Hakamada. His Lady Snowblood credit is also valid: film databases list him in that 1973 film under the alternate screen name Susumu Kuroki. This alternate credit explains why some cast listings show a different name; it is not evidence of a different performer. His recognition comes mainly from decades of supporting roles in popular Japanese screen productions.",
+   "works": [
+    "Bayside Shakedown",
+    "Lady Snowblood",
+    "Odoru Daisosasen (TV series)"
+   ],
+   "portrait": "image19.jpg",
+   "posters": [
+    "image20.jpg",
+    "image21.jpg"
+   ],
+   "captions": [
+    "Bayside Shakedown: The Movie",
+    "Lady Snowblood"
+   ]
+  },
+  {
+   "n": 8,
+   "name": "Bunta Sugawara",
+   "char": "Kamaji (the boiler man)",
+   "help": "He used a deep, rough and powerful voice to make Kamaji sound like an experienced and hardworking man.",
+   "pop": "Bunta Sugawara was one of the major stars of post-war Japanese popular cinema and became especially famous for tough, commanding roles. His portrayal of Shōzō Hirono in Battles Without Honor and Humanity helped define the influential jitsuroku yakuza-film cycle and remains his signature performance. He also headlined the hugely popular Truck Rascals (Truck Yaro) series, showing his appeal in comedy as well as crime films. His career received major awards, including the Kinema Junpo Best Actor award for Battles Without Honor and Humanity and a Blue Ribbon Best Actor award associated with Truck Rascals and other films.",
+   "works": [
+    "Battles Without Honor and Humanity",
+    "Truck Rascals (Truck Yaro series)",
+    "The Man Who Stole the Sun"
+   ],
+   "portrait": "image22.jpg",
+   "posters": [
+    "image23.jpg",
+    "image24.jpg"
+   ],
+   "captions": [
+    "Battles Without Honor and Humanity",
+    "Truck Rascals (Truck Yaro)"
+   ]
+  }
+ ],
+ "en": [
+  {
+   "n": 1,
+   "name": "Daveigh Chase",
+   "char": "Chihiro Ogino / Sen",
+   "help": "Chase gives Chihiro a youthful and expressive voice. Her performance communicates Chihiro's fear and uncertainty at first, then her growing courage and determination.",
+   "works": [
+    "Lilo & Stitch (Lilo)",
+    "The Ring (Samara Morgan)",
+    "Donnie Darko (Samantha Darko)"
+   ],
+   "portrait": "image1.jpg"
+  },
+  {
+   "n": 2,
+   "name": "Jason Marsden",
+   "char": "Haku",
+   "help": "Marsden uses a gentle, calm and reassuring voice for Haku, helping him sound protective while keeping some mystery around the character.",
+   "works": [
+    "A Goofy Movie (Max Goof)",
+    "The Lion King II: Simba's Pride (Kovu)",
+    "The Fairly OddParents (Chester McBadbat)"
+   ],
+   "portrait": "image2.jpg"
+  },
+  {
+   "n": 3,
+   "name": "Suzanne Pleshette",
+   "char": "Yubaba and Zeniba",
+   "help": "Pleshette voices both sisters. Her strong, distinctive delivery makes Yubaba sound intimidating, while her performance also gives Zeniba a noticeably warmer quality.",
+   "works": [
+    "The Birds",
+    "The Bob Newhart Show",
+    "The Lion King II: Simba's Pride (Zira)"
+   ],
+   "portrait": "image3.jpg"
+  },
+  {
+   "n": 4,
+   "name": "Susan Egan",
+   "char": "Lin",
+   "help": "Egan gives Lin a lively, confident and caring voice. Her delivery helps show Lin's tough attitude as well as the kindness she gradually shows Chihiro.",
+   "works": [
+    "Hercules (Megara)",
+    "Steven Universe (Rose Quartz)",
+    "The Princess and the Frog (Clarabell, voice role)"
+   ],
+   "portrait": "image4.jpg"
+  },
+  {
+   "n": 5,
+   "name": "David Ogden Stiers",
+   "char": "Kamaji",
+   "help": "Stiers uses a deep, textured and expressive voice for Kamaji. It gives the boiler man a memorable presence, balancing his gruff manner with a caring side.",
+   "works": [
+    "MASH (Major Winchester)",
+    "Beauty and the Beast (Cogsworth)",
+    "Pocahontas (Governor Ratcliffe)"
+   ],
+   "portrait": "image5.jpg"
+  },
+  {
+   "n": 6,
+   "name": "Tara Strong",
+   "char": "Boh (Baby)",
+   "help": "Strong performs Boh's baby-like voice, using playful vocal sounds and expressive delivery to make the oversized baby character memorable.",
+   "works": [
+    "The Powerpuff Girls (Bubbles)",
+    "Teen Titans (Raven)",
+    "My Little Pony: Friendship Is Magic (Twilight Sparkle)"
+   ],
+   "portrait": "image6.jpg"
+  },
+  {
+   "n": 7,
+   "name": "John Ratzenberger",
+   "char": "Aniyaku (Assistant Manager)",
+   "help": "Ratzenberger gives the assistant manager a firm, distinctive voice that suits his role in the bathhouse and helps communicate his authority.",
+   "works": [
+    "Cheers (Cliff Clavin)",
+    "Toy Story (Hamm)",
+    "The Incredibles (The Underminer)"
+   ],
+   "portrait": "image7.jpg"
+  },
+  {
+   "n": 8,
+   "name": "Michael Chiklis",
+   "char": "Akio Ogino (Chihiro's father)",
+   "help": "Chiklis uses a confident, conversational voice for Akio. His relaxed delivery helps establish the character as an ordinary, self-assured parent at the beginning of the story.",
+   "works": [
+    "The Shield (Vic Mackey)",
+    "Fantastic Four (Ben Grimm / The Thing)",
+    "Fantastic Four: Rise of the Silver Surfer (Ben Grimm / The Thing)"
+   ],
+   "portrait": "image8.jpg"
+  }
+ ]
+}

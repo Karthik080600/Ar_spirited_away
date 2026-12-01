@@ -1,0 +1,88 @@
+/* ---- Info pages: red koi "theatre" (three screens). Sizes use --s = the shorter side / 100 so it works in any orientation. ---- */
+.info{position:fixed;inset:0;z-index:40;background:#2b0507;color:#f3e6c8;font-family:"Cormorant Garamond",Georgia,serif;-webkit-user-select:none;user-select:none}
+.info.hidden{display:none!important}
+.th{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;container-type:size;--s:min(1cqw,1cqh);--gold:#e8c46a;--ink:#2a1a14;--paper:#f3e6c8;overflow:hidden;background:#6b0d10 url(assets/theatre/koi.jpg) center/cover}
+.th.rot{width:100vh;width:100dvh;height:100vw;transform-origin:top left;transform:translateX(100vw) rotate(90deg)}
+#koi{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 35%,rgba(20,0,2,.7) 100%)}
+.th button{font:inherit;cursor:pointer}
+.th .bar{position:absolute;top:calc(var(--s)*2.2);left:calc(var(--s)*3);z-index:30;display:flex;gap:calc(var(--s)*1.6)}
+.th .pill{position:static;font:700 calc(var(--s)*2.7) "Shippori Mincho",Georgia,serif;letter-spacing:.2em;color:var(--gold);border:1px solid var(--gold);padding:calc(var(--s)*1.1) calc(var(--s)*2.6);border-radius:99px;background:rgba(30,8,8,.7);backdrop-filter:blur(4px)}
+.th .rotbtn{font-size:calc(var(--s)*3.2);letter-spacing:0;padding:calc(var(--s)*.8) calc(var(--s)*2.2)}
+.th .rotbtn.gone{display:none}
+.th .ptitle{position:absolute;top:calc(var(--s)*2.4);left:0;right:0;text-align:center;z-index:20;pointer-events:none;font:700 calc(var(--s)*3.1) "Shippori Mincho",Georgia,serif;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+
+/* stage */
+.stage{position:absolute;inset:0;perspective:calc(var(--s)*320);perspective-origin:50% 42%;display:flex;align-items:center;justify-content:center;padding-top:calc(var(--s)*9)}
+.rig{position:relative;transform-style:preserve-3d;display:flex;align-items:center;justify-content:center}
+.unit{position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1),width .7s,opacity .5s,filter .5s}
+.screen{position:absolute;inset:0;border-radius:6px;background:#140b09;overflow:hidden;
+  box-shadow:0 0 0 calc(var(--s)*.5) #3a1d12,0 0 0 calc(var(--s)*.9) var(--gold),0 calc(var(--s)*2) calc(var(--s)*5) rgba(0,0,0,.6),0 0 calc(var(--s)*6) rgba(232,196,106,.18)}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.06),rgba(255,255,255,0) 35%)}
+.pane{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(var(--s)*2.4) calc(var(--s)*2.6) 0;gap:calc(var(--s)*1.4)}
+.label{flex:none;font:700 calc(var(--s)*2.5) "Shippori Mincho",Georgia,serif;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:calc(var(--s)*1.6)}
+.label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 calc(var(--s)*.8) calc(var(--s)*4) 0;touch-action:pan-y;user-select:text;-webkit-user-select:text}
+.scroll::-webkit-scrollbar{width:calc(var(--s)*.9)}.scroll::-webkit-scrollbar-thumb{background:rgba(232,196,106,.5);border-radius:9px}
+
+/* wide: three angled screens */
+@container (min-aspect-ratio:1/1){
+  .rig{width:96cqw;height:80cqh;gap:1.4cqw}
+  .unit{height:100%}
+  .u-left{width:28cqw;transform:rotateY(30deg) translateZ(calc(var(--s)*-6));transform-origin:right center}
+  .u-mid{width:37cqw;transform:translateZ(calc(var(--s)*6))}
+  .u-right{width:28cqw;transform:rotateY(-30deg) translateZ(calc(var(--s)*-6));transform-origin:left center}
+  .stage.focus .unit:not(.on){opacity:0;filter:blur(4px);pointer-events:none}
+  .stage.focus .unit.on{transform:translateZ(calc(var(--s)*36)) rotateY(0);width:70cqw;z-index:5}
+}
+/* tall: one scrolling column, screens stacked */
+@container (max-aspect-ratio:1/1){
+  .stage{align-items:flex-start;padding-top:calc(var(--s)*10);perspective:none}
+  .rig{flex-direction:column;width:100cqw;height:calc(100cqh - var(--s)*10);overflow-y:auto;gap:calc(var(--s)*6);padding:calc(var(--s)*2) calc(var(--s)*4) calc(var(--s)*8);-webkit-overflow-scrolling:touch;transform-style:flat;justify-content:flex-start}
+  .unit{width:100%;flex:none;transform:none!important;height:auto}
+  .screen{position:relative;inset:auto;height:auto}
+  .pane{position:relative;inset:auto;padding-bottom:calc(var(--s)*3)}
+  .scroll{overflow:visible;padding:0}
+  .u-vid .vwrap{width:100%}
+  .stage.focus .unit.on{position:fixed;inset:calc(var(--s)*9) calc(var(--s)*2) calc(var(--s)*2);width:auto;z-index:8;margin:0}
+  .stage.focus .unit.on .screen{position:absolute;inset:0}
+  .stage.focus .unit.on .pane{position:absolute;inset:0;padding-bottom:0}
+  .stage.focus .unit.on .scroll{overflow-y:auto;padding:0 calc(var(--s)*.8) calc(var(--s)*4) 0}
+  .stage.focus .unit:not(.on){display:none}
+}
+
+/* content */
+.scroll h3{font:700 calc(var(--s)*3.4) "Shippori Mincho",Georgia,serif;color:var(--gold);margin:calc(var(--s)*2.2) 0 calc(var(--s)*.8)}
+.scroll p{font-size:calc(var(--s)*3.55);line-height:1.38;color:#eadcb9;margin-bottom:calc(var(--s)*1.4)}
+.scroll .fine{font-size:calc(var(--s)*2.8);font-style:italic;color:#bfae88}
+.scroll img.wide{width:100%;display:block;border-radius:3px;border:calc(var(--s)*.35) solid rgba(232,196,106,.7);margin:calc(var(--s)*1.2) 0}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--s)*.8) calc(var(--s)*2);font-size:calc(var(--s)*3.2);margin:calc(var(--s)*1) 0 calc(var(--s)*2)}
+.facts b{color:var(--gold);font-weight:700}
+.row{display:flex;gap:calc(var(--s)*2.2);align-items:flex-start;margin:calc(var(--s)*1.6) 0}
+.row .ph{flex:none;width:30%;aspect-ratio:3/4;border-radius:4px;background:#000 center top/cover;border:calc(var(--s)*.4) solid var(--gold)}
+.row .tx{flex:1;min-width:0}
+.row .nm{font:700 calc(var(--s)*4) "Shippori Mincho",Georgia,serif;line-height:1.1}
+.row .ch{font-size:calc(var(--s)*3.2);font-style:italic;color:var(--gold);margin:calc(var(--s)*.5) 0 calc(var(--s)*1)}
+.row p{margin-bottom:calc(var(--s)*1)}
+.chips{display:flex;flex-wrap:wrap;gap:calc(var(--s)*1);margin:calc(var(--s)*.8) 0}
+.chips span{font-size:calc(var(--s)*2.7);border:1px solid rgba(232,196,106,.6);border-radius:99px;padding:calc(var(--s)*.3) calc(var(--s)*1.4);color:#eadcb9}
+.minis{display:flex;gap:calc(var(--s)*1.6);margin:calc(var(--s)*1) 0 calc(var(--s)*1.6)}
+.minis figure{flex:1;margin:0}.minis img{width:100%;display:block;border-radius:3px;border:calc(var(--s)*.3) solid rgba(232,196,106,.7)}
+.minis figcaption{font-size:calc(var(--s)*2.6);margin-top:calc(var(--s)*.5);color:#d9c9a3;text-align:center}
+.hr{height:1px;background:linear-gradient(90deg,transparent,rgba(232,196,106,.5),transparent);margin:calc(var(--s)*2.4) 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--s)*2.2)}
+@container (max-aspect-ratio:1/1){.grid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.pcard{display:flex;flex-direction:column;gap:calc(var(--s)*.8)}
+.pcard img{width:100%;aspect-ratio:420/649;object-fit:cover;border-radius:3px;border:calc(var(--s)*.35) solid rgba(232,196,106,.75)}
+.pcard h4{font:700 calc(var(--s)*2.9) "Shippori Mincho",Georgia,serif;line-height:1.15}
+.pcard small{font-size:calc(var(--s)*2.6);color:#bfae88}
+.tbtn{display:inline-block;text-decoration:none;text-align:center;font:700 calc(var(--s)*2.6) "Shippori Mincho",Georgia,serif;letter-spacing:.08em;color:#2a1a14;background:var(--gold);padding:calc(var(--s)*1) calc(var(--s)*1.4);border-radius:99px;border:0}
+.tbtn.ghost{background:none;color:var(--gold);border:1px solid var(--gold)}
+/* video screens */
+.u-vid .pane{padding-bottom:calc(var(--s)*2.4)}
+.vwrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--s)*1.6)}
+.vbox{position:relative;flex:1;min-height:0;background:#000;border-radius:4px;overflow:hidden;border:calc(var(--s)*.3) solid rgba(232,196,106,.6);aspect-ratio:16/9}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.vhead{font:700 calc(var(--s)*3.4) "Shippori Mincho",Georgia,serif;color:#f3e6c8;line-height:1.15}
+.vbtns{display:flex;gap:calc(var(--s)*1.6);flex-wrap:wrap}
+.vmiss{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:calc(var(--s)*3);font-size:calc(var(--s)*3);color:#bfae88}

@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import { buildBox } from './scene.js';
+import { playReveal } from './reveal.js';
+import { createSprites } from './sprites.js';
+import { initInfo, openInfo, isOpen as infoOpen } from './info.js';
 
 const $ = id => document.getElementById(id);
 const show = (id, on = true) => $(id).classList.toggle('hidden', !on);
@@ -8,7 +11,20 @@ const DEG = Math.PI / 180;
 const now = () => performance.now() / 1000;
 const params = new URLSearchParams(location.search);
 let L;                                   // layout.json
-const audio = { music: null, voice: null, muted: false };
+const audio = { music: null, voice: null, muted: false, ducked: false, talking: false };
+const MUSIC_VOL = 0.45; let fadeT;
+function musicTarget() { return audio.ducked ? 0 : audio.talking ? 0.18 : MUSIC_VOL; }
+function fadeMusic() {                   // smooth fade toward the wanted level
+  clearInterval(fadeT);
+  fadeT = setInterval(() => {
+    const m = audio.music; if (!m) return clearInterval(fadeT);
+    const t = musicTarget(), d = t - m.volume;
+    if (Math.abs(d) < 0.02) { m.volume = t; return clearInterval(fadeT); }
+    m.volume = Math.max(0, Math.min(1, m.volume + Math.sign(d) * 0.03));
+  }, 40);
+}
+const duck = on => { audio.ducked = !!on; fadeMusic(); };      // a video with sound is playing -> music steps aside
+let sprites, world0, lite = false;
 
 const setMsg = m => ($('loadMsg').textContent = m);
 let toastTimer; function toast(msg, ms = 5000) { const t = $('toast'); t.textContent = msg; show('toast'); clearTimeout(toastTimer); toastTimer = setTimeout(() => show('toast', false), ms); }
@@ -42,8 +58,8 @@ function speak(c) {
   if (audio.voice) audio.voice.pause();
   if (c.audio) {
     const v = new Audio(c.audio); v.muted = audio.muted; audio.voice = v;
-    if (audio.music) audio.music.volume = 0.18;
-    const restore = () => { if (audio.music) audio.music.volume = 0.45; };
+    audio.talking = true; fadeMusic();
+    const restore = () => { audio.talking = false; fadeMusic(); };
     v.onended = restore; v.onerror = restore; v.play().catch(restore);
   }
 }
@@ -94,13 +110,33 @@ async function getTargetURL() {
   return URL.createObjectURL(new Blob([await c.exportData()]));
 }
 
+// ------------------------------------------------------------------ grand reveal -> unfold -> sprites
+let revealed = false, introRunning = false;
+async function runIntro(world) {            // plays once, the first time the poster (or the preview) is ready
+  if (revealed) return; revealed = true;
+  introRunning = true; world.root.visible = false; hint('');
+  const wantReveal = !params.has('noreveal');
+  if (wantReveal) { try { await playReveal({ isMuted: () => audio.muted }); } catch (e) { console.warn('reveal failed', e); } }
+  world.setOpen(0); introRunning = false; world.root.visible = true;
+  const t0 = now(), dur = 1.6;
+  await new Promise(res => { const step = () => { const k = Math.min(1, (now() - t0) / dur); world.setOpen(1 - Math.pow(1 - k, 3)); k < 1 ? requestAnimationFrame(step) : res(); }; step(); });
+  hint('Look around — tap a character'); setTimeout(() => hint(''), 5000);
+  sprites.summon(4500);
+}
+function setupUI() {
+  sprites = createSprites({ onPick: page => { sprites.dismiss(); openInfo(page, { lite }); } });
+  const hb = $('btnHelp'); hb.onclick = () => sprites.isOn() ? sprites.dismiss() : sprites.summon(0);
+  initInfo({ duck, opened: () => { sprites.dismiss(true); hb.classList.remove('on'); show('btnMute', false); }, closed: () => { hb.classList.add('on'); if (audio.music) show('btnMute'); duck(false); } });
+  hb.classList.add('on');
+}
+
 // ------------------------------------------------------------------ AR mode: box anchored to the tracked poster
 async function startAR(motionOK) {
   show('start', false); show('loading'); setMsg('Loading scene…');
   let world, targetURL, MindARThree;
   try {
     world = await buildBox(L, { onProgress: p => setMsg(`Loading scene… ${Math.round(p * 100)}%`) });
-    targetURL = await getTargetURL();
+    world.startVideos(); targetURL = await getTargetURL();
     ({ MindARThree } = await import('mindar-image-three'));
   } catch (e) {
     console.warn('Tracking unavailable, using placement mode:', e);
@@ -125,7 +161,7 @@ async function startAR(motionOK) {
     renderer.setAnimationLoop(() => {
       if (found) {
         world.root.matrix.copy(anchor.group.matrix); lastM.copy(world.root.matrix);
-        if (!hasPose) { hasPose = true; hint('Look around — tap a character'); setTimeout(() => hint(''), 5000); }
+        if (!hasPose) { hasPose = true; runIntro(world); }
         else if (!wasFound) hint('');
       } else if (hasPose && gyro.has && !params.has('nogyro')) {
         // poster left the camera view: keep the box fixed in space using the gyroscope
@@ -133,7 +169,7 @@ async function startAR(motionOK) {
         if (flip) rel.copy(q0).invert().multiply(gyro.q); else rel.copy(gyro.q).invert().multiply(q0);
         world.root.matrix.copy(tmp.makeRotationFromQuaternion(rel).multiply(lastM));
       }
-      wasFound = found; world.root.visible = hasPose; world.root.matrixWorldNeedsUpdate = true;
+      wasFound = found; world.root.visible = hasPose && !introRunning; world.root.matrixWorldNeedsUpdate = true;
       world.update(now(), camera); renderer.render(scene, camera);
     });
   } catch (e) {
@@ -155,7 +191,7 @@ async function startPlacement({ camera: useCam, motionOK }) {
   let world;
   try { world = await buildBox(L, { withPoster: true, onProgress: p => setMsg(`Loading scene… ${Math.round(p * 100)}%`) }); }
   catch (e) { return fail('Could not load the scene images: ' + e.message); }
-  let dist = 2.1; world.root.position.set(0, 0, -dist); scene.add(world.root);
+  world.startVideos(); let dist = 2.1; world.root.position.set(0, 0, -dist); scene.add(world.root);
   if (useCam) {
     try {
       const v = document.createElement('video'); v.setAttribute('playsinline', ''); v.muted = true; v.autoplay = true;
@@ -179,7 +215,7 @@ async function startPlacement({ camera: useCam, motionOK }) {
   addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); });
   enableTap(el, cam, world);
   show('loading', false);
-  hint(motionOK ? 'Move your phone to look around · tap a character' : 'Drag to look around · pinch to zoom · tap a character'); setTimeout(() => hint(''), 6000);
+  runIntro(world);
   const base = new THREE.Quaternion(), d = new THREE.Quaternion(), eu = new THREE.Euler(0, 0, 0, 'YXZ');
   renderer.setAnimationLoop(() => {
     base.identity();
@@ -199,5 +235,7 @@ $('btnPreview').onclick = async () => { const motionOK = await motionPermission(
 (async () => {
   try { L = await (await fetch('layout.json', { cache: 'no-store' })).json(); }
   catch (e) { return fail('Could not load layout.json — make sure it is uploaded next to index.html.'); }
+  lite = params.has('lite') || (!params.has('full') && (navigator.hardwareConcurrency || 8) <= 4); L.lite = lite;
+  setupUI();
   if (params.has('preview')) startPlacement({ camera: false, motionOK: false }); else startIntro();
 })();
