@@ -154,6 +154,12 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
     m.position.z = 0.001; inner.add(m); tick();
   }
 
+  // ---- English overlay for the poster's Japanese lettering (toggle with setEnglish)
+  const enTex = await loadTex('assets/poster_en.png').catch(() => null);
+  const enMat = new THREE.MeshBasicMaterial({ map: enTex, transparent: true, opacity: 0, toneMapped: false, depthWrite: false });
+  const enMesh = new THREE.Mesh(new THREE.PlaneGeometry(W0, H0), enMat); enMesh.position.z = 0.003; enMesh.visible = false; enMesh.renderOrder = 5; inner.add(enMesh);
+  let enOn = false; const setEnglish = on => { enOn = !!on; if (enOn) enMesh.visible = true; };
+
   // ---- characters: upright cut-outs standing on the (sloped) floor
   const slope = Math.atan(((H1 - H0) / 2) / D);
   const shadowTex = (() => {
@@ -280,6 +286,7 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
     const dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t;
     for (const m of fxMats) m.uniforms.uT.value = t;
     for (const f of fx) f(t, dt);
+    { const tgt = enOn ? 1 : 0; enMat.opacity += (tgt - enMat.opacity) * Math.min(1, dt * 8); if (!enOn && enMat.opacity < 0.01) { enMat.opacity = 0; enMesh.visible = false; } }
     camera.getWorldPosition(camLocal); root.worldToLocal(camLocal); updSprites(t, camera);
     for (const { lv, m } of videos) if (lv.update() && m.material.map !== lv.tex) { m.material.map = lv.tex; m.material.needsUpdate = true; }
     camera.getWorldPosition(camLocal); root.worldToLocal(camLocal);
@@ -293,5 +300,5 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
   const poke = (c, t) => { const k = chars.find(k => k.c === c); if (k) k.hop = t; };
   const startVideos = () => videos.forEach(({ lv }) => lv.start());
   const setOpen = k => { inner.scale.set(1, 1, Math.max(0.001, k)); };   // 0 = folded flat onto the poster, 1 = fully open
-  return { root, inner, update, hit, poke, startVideos, setOpen, summonSprites, dismissSprites, sprHop, sprOn };
+  return { root, inner, update, hit, poke, startVideos, setOpen, summonSprites, dismissSprites, setEnglish, sprHop, sprOn };
 }

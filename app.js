@@ -116,10 +116,11 @@ async function getTargetURL() {
 // ------------------------------------------------------------------ grand reveal -> unfold -> sprites
 let revealed = false, introRunning = false;
 async function runIntro(world) {            // plays once, the first time the poster (or the preview) is ready
-  curWorld = world; if (revealed) return; revealed = true;
+  curWorld = world; if (revealed) return; revealed = true; show('btnEye', false);
   introRunning = true; world.root.visible = false; hint('');
   const wantReveal = !params.has('noreveal');
   if (wantReveal) { try { await playReveal({ isMuted: () => audio.muted }); } catch (e) { console.warn('reveal failed', e); } }
+  show('btnEye');
   world.setOpen(0); introRunning = false; world.root.visible = true;
   const t0 = now(), dur = 1.6;
   await new Promise(res => { const step = () => { const k = Math.min(1, (now() - t0) / dur); world.setOpen(1 - Math.pow(1 - k, 3)); k < 1 ? requestAnimationFrame(step) : res(); }; step(); });
@@ -128,7 +129,7 @@ async function runIntro(world) {            // plays once, the first time the po
 }
 function setupUI() {
   const hb = $('btnHelp'); hb.onclick = () => { if (!curWorld) return; curWorld.sprOn() ? curWorld.dismissSprites() : curWorld.summonSprites(0); };
-  initInfo({ duck, opened: () => { if (curWorld) curWorld.dismissSprites(); hb.classList.remove('on'); show('btnMute', false); }, closed: () => { hb.classList.add('on'); if (audio.music) show('btnMute'); duck(false); } });
+  initInfo({ duck, opened: () => { show('btnEye', false); if (curWorld) curWorld.dismissSprites(); hb.classList.remove('on'); show('btnMute', false); }, closed: () => { show('btnEye'); hb.classList.add('on'); if (audio.music) show('btnMute'); duck(false); } });
   hb.classList.add('on');
 }
 
@@ -227,6 +228,12 @@ async function startPlacement({ camera: useCam, motionOK }) {
   });
 }
 
+// ------------------------------------------------------------------ Japanese <-> English toggle (eye button)
+let english = false;
+$('btnEye').onclick = () => {                 // poster view only: Japanese lettering on the poster <-> English
+  english = !english; $('btnEye').setAttribute('aria-pressed', english);
+  if (curWorld) curWorld.setEnglish(english);
+};
 // ------------------------------------------------------------------ boot
 $('btnStart').onclick = async () => {
   const motionOK = await motionPermission();    // must be first: iOS only allows this inside the tap
