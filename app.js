@@ -147,8 +147,7 @@ async function startAR(motionOK) {
     ({ MindARThree } = await import('mindar-image-three'));
   } catch (e) {
     console.warn('Tracking unavailable, using placement mode:', e);
-    toast('Poster tracking file not found — using placement mode. See README to enable tracking.', 8000);
-    return startPlacement({ camera: true, motionOK });
+    return fail('Poster tracking file "targets.mind" was not found next to index.html, so the room cannot attach to the poster. Compile assets/poster_target.jpg at hiukim.github.io/mind-ar-js-doc/tools/compile, download the file, and upload it to the repo root named exactly targets.mind.');
   }
   try {
     const mindar = new MindARThree({ container: stage, imageTargetSrc: targetURL, maxTrack: 1,
