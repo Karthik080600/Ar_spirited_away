@@ -1,4 +1,4 @@
-# Spirited Away AR poster — v1.6
+# Spirited Away AR poster — v1.7
 
 Scan the framed poster → a short "grand reveal" plays → the poster becomes the back wall of a 3D room.
 Left wall = Kamaji's boiler room (helpers), right wall = the palace bridge (opponents), top = Haku loop, bottom = floor.
