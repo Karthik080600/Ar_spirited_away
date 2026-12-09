@@ -23,7 +23,8 @@ function fadeMusic() {                   // smooth fade toward the wanted level
   }, 40);
 }
 const duck = on => { audio.ducked = !!on; fadeMusic(); };      // a video with sound is playing -> music steps aside
-let curWorld, lite = false;
+let curWorld, lite = false, camSwitch = null;
+const isDesktop = !matchMedia('(pointer: coarse)').matches;
 
 const setMsg = m => ($('loadMsg').textContent = m);
 let toastTimer; function toast(msg, ms = 5000) { const t = $('toast'); t.textContent = msg; show('toast'); clearTimeout(toastTimer); toastTimer = setTimeout(() => show('toast', false), ms); }
@@ -46,6 +47,7 @@ function startMusic() {                  // called straight from the button clic
   a.play().then(() => { audio.music = a; show('btnMute'); }).catch(() => {});
   audio.music = a;
 }
+$('btnCam').onclick = () => { try { camSwitch && camSwitch(); } catch (e) { toast('Could not switch camera'); } };
 $('btnMute').onclick = () => {
   audio.muted = !audio.muted; $('btnMute').classList.toggle('off', audio.muted);
   if (audio.music) audio.music.muted = audio.muted; if (audio.voice) audio.voice.muted = audio.muted;
@@ -66,6 +68,7 @@ function enableTap(el, camera, world) {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let sx = 0, sy = 0, st = 0;
   el.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; st = performance.now(); });
   el.addEventListener('pointerup', e => {
+    if (!world.root.visible) return;
     if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10 || performance.now() - st > 600) return;   // a drag, not a tap
     const r = el.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -115,26 +118,27 @@ async function getTargetURL() {
 
 // ------------------------------------------------------------------ grand reveal -> unfold -> sprites
 let revealed = false, introRunning = false;
-async function runIntro(world) {            // plays once, the first time the poster (or the preview) is ready
-  curWorld = world; if (revealed) return; revealed = true; show('btnEye', false);
+async function runIntro(world, ar = true) {            // plays once, the first time the poster (or the preview) is ready
+  curWorld = world; if (revealed) return; revealed = true; showTools(false);
   introRunning = true; world.root.visible = false; hint('');
   const wantReveal = !params.has('noreveal');
   if (wantReveal) { try { await playReveal({ isMuted: () => audio.muted }); } catch (e) { console.warn('reveal failed', e); } }
-  show('btnEye');
+  showTools(true);
   world.setOpen(0); introRunning = false; world.root.visible = true;
   const t0 = now(), dur = 1.6;
   await new Promise(res => { const step = () => { const k = Math.min(1, (now() - t0) / dur); world.setOpen(1 - Math.pow(1 - k, 3)); k < 1 ? requestAnimationFrame(step) : res(); }; step(); });
-  hint('Look around — tap a character'); setTimeout(() => hint(''), 5000);
+  hint(ar ? 'Tap a character · tap a sign board for info' : 'Drag to look around · pinch to zoom · tap a character'); setTimeout(() => hint(''), 5000);
   world.summonSprites(4.5);
 }
 function setupUI() {
   const hb = $('btnHelp'); hb.onclick = () => { if (!curWorld) return; curWorld.sprOn() ? curWorld.dismissSprites() : curWorld.summonSprites(0); };
-  initInfo({ duck, opened: () => { show('btnEye', false); if (curWorld) curWorld.dismissSprites(); hb.classList.remove('on'); show('btnMute', false); }, closed: () => { show('btnEye'); hb.classList.add('on'); if (audio.music) show('btnMute'); duck(false); } });
+  initInfo({ duck, opened: () => { showTools(false); if (curWorld) curWorld.dismissSprites(); hb.classList.remove('on'); show('btnMute', false); }, closed: () => { showTools(true); hb.classList.add('on'); if (audio.music) show('btnMute'); duck(false); } });
   hb.classList.add('on');
 }
 
 // ------------------------------------------------------------------ AR mode: box anchored to the tracked poster
 async function startAR(motionOK) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return fail('This browser cannot open the camera here. Open the page over https in Chrome, Safari or Edge.');
   show('start', false); show('loading'); setMsg('Loading scene…');
   let world, targetURL, MindARThree;
   try {
@@ -150,29 +154,24 @@ async function startAR(motionOK) {
     const mindar = new MindARThree({ container: stage, imageTargetSrc: targetURL, maxTrack: 1,
       filterMinCF: 0.0005, filterBeta: 100, missTolerance: 15, warmupTolerance: 5, uiLoading: 'no', uiScanning: 'no', uiError: 'no' });
     const { renderer, scene, camera } = mindar;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    camSwitch = () => mindar.switchCamera();
     const anchor = mindar.addAnchor(0);
     world.root.matrixAutoUpdate = false; world.root.visible = false; scene.add(world.root);
-    let found = false, wasFound = false, hasPose = false;
+    let found = false, wasFound = false;
     anchor.onTargetFound = () => { found = true; };
     anchor.onTargetLost = () => { found = false; };
     await mindar.start();
-    show('loading', false); hint('Point the camera at the poster');
-    const gyro = new Gyro(); if (motionOK) gyro.start();
-    const lastM = new THREE.Matrix4(), tmp = new THREE.Matrix4(), q0 = new THREE.Quaternion(), rel = new THREE.Quaternion();
-    const flip = params.has('gyroflip');
+    show('loading', false); hint(isDesktop ? 'Hold the poster up to your webcam — or use the ⟲ button to pick another camera' : 'Point the camera at the poster inside its frame');
+    const cm = parseFloat(params.get('clip')); world.setClip(params.has('noclip') ? null : isFinite(cm) ? { l: cm, r: cm, t: cm, b: cm } : L.clip || { l: 0.04, r: 0.04, t: 0.04, b: 0.04 });   // the room only shows inside the frame
     enableTap(renderer.domElement, camera, world);
+    // Locked to this poster only: no gyroscope hand-off, no free panning. If the poster leaves the view the room disappears.
     renderer.setAnimationLoop(() => {
       if (found) {
-        world.root.matrix.copy(anchor.group.matrix); lastM.copy(world.root.matrix);
-        if (!hasPose) { hasPose = true; runIntro(world); }
-        else if (!wasFound) hint('');
-      } else if (hasPose && gyro.has && !params.has('nogyro')) {
-        // poster left the camera view: keep the box fixed in space using the gyroscope
-        if (wasFound) { q0.copy(gyro.q); hint('Poster out of view — keep exploring, or aim back at it'); }
-        if (flip) rel.copy(q0).invert().multiply(gyro.q); else rel.copy(gyro.q).invert().multiply(q0);
-        world.root.matrix.copy(tmp.makeRotationFromQuaternion(rel).multiply(lastM));
-      }
-      wasFound = found; world.root.visible = hasPose && !introRunning; world.root.matrixWorldNeedsUpdate = true;
+        world.root.matrix.copy(anchor.group.matrix);
+        if (!wasFound) { hint(''); if (!revealed) runIntro(world); }
+      } else if (wasFound) hint('Aim the camera back at the poster');
+      wasFound = found; world.root.visible = found && !introRunning; world.root.matrixWorldNeedsUpdate = true;
       world.update(now(), camera); renderer.render(scene, camera);
     });
   } catch (e) {
@@ -218,7 +217,7 @@ async function startPlacement({ camera: useCam, motionOK }) {
   addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); });
   enableTap(el, cam, world);
   show('loading', false);
-  runIntro(world);
+  runIntro(world, false);
   const base = new THREE.Quaternion(), d = new THREE.Quaternion(), eu = new THREE.Euler(0, 0, 0, 'YXZ');
   renderer.setAnimationLoop(() => {
     base.identity();
@@ -229,6 +228,7 @@ async function startPlacement({ camera: useCam, motionOK }) {
 }
 
 // ------------------------------------------------------------------ Japanese <-> English toggle (eye button)
+const showTools = on => { show('btnEye', on); show('btnCam', on && !!camSwitch); };
 let english = false;
 $('btnEye').onclick = () => {                 // poster view only: Japanese lettering on the poster <-> English
   english = !english; $('btnEye').setAttribute('aria-pressed', english);
@@ -236,9 +236,8 @@ $('btnEye').onclick = () => {                 // poster view only: Japanese lett
 };
 // ------------------------------------------------------------------ boot
 $('btnStart').onclick = async () => {
-  const motionOK = await motionPermission();    // must be first: iOS only allows this inside the tap
   startMusic();
-  startAR(motionOK);
+  startAR(false);
 };
 $('btnPreview').onclick = async () => { const motionOK = await motionPermission(); startMusic(); startPlacement({ camera: false, motionOK }); };
 (async () => {

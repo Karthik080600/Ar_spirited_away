@@ -297,8 +297,16 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
       k.g.position.y = k.baseY + Math.sin(t * 1.3 + k.phase) * 0.004 + bounce;
     }
   }
+  // ---- AR "window": only draw the room inside the poster's frame (stencil mask). rect = extra margin around the print, in poster widths.
+  const maskMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp }));
+  maskMesh.renderOrder = -100; maskMesh.visible = false; maskMesh.frustumCulled = false; root.add(maskMesh);
+  const setClip = r => {
+    const on = !!r; maskMesh.visible = on;
+    if (on) { const x0 = -W0 / 2 - r.l, x1 = W0 / 2 + r.r, y0 = -H0 / 2 - r.b, y1 = H0 / 2 + r.t; maskMesh.scale.set(x1 - x0, y1 - y0, 1); maskMesh.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0); }
+    inner.traverse(o => { const ms = o.material ? [].concat(o.material) : []; for (const m of ms) { m.stencilWrite = on; if (on) { m.stencilRef = 1; m.stencilFunc = THREE.EqualStencilFunc; m.stencilFail = m.stencilZFail = m.stencilZPass = THREE.KeepStencilOp; } m.needsUpdate = true; } });
+  };
   const poke = (c, t) => { const k = chars.find(k => k.c === c); if (k) k.hop = t; };
   const startVideos = () => videos.forEach(({ lv }) => lv.start());
   const setOpen = k => { inner.scale.set(1, 1, Math.max(0.001, k)); };   // 0 = folded flat onto the poster, 1 = fully open
-  return { root, inner, update, hit, poke, startVideos, setOpen, summonSprites, dismissSprites, setEnglish, sprHop, sprOn };
+  return { root, inner, update, hit, poke, startVideos, setOpen, summonSprites, dismissSprites, setEnglish, setClip, sprHop, sprOn };
 }

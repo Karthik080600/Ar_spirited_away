@@ -38,3 +38,4 @@ button.link{background:none;border:0;color:#fff;opacity:.7;text-decoration:under
 .eye[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .xlate{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top));transform:translateX(-50%);z-index:44;width:min(90vw,420px);padding:10px 16px;border-radius:14px;background:rgba(250,244,228,.96);color:#2a1b0c;font-size:.9rem;line-height:1.6;text-align:center;box-shadow:0 8px 24px #0006}
 .xlate b{font-weight:700;color:#a4552b}
+.eye.cam{top:max(124px,calc(env(safe-area-inset-top) + 108px));font-size:1.35rem;line-height:1}

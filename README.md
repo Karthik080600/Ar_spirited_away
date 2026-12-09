@@ -1,4 +1,4 @@
-# Spirited Away AR poster — v1.3
+# Spirited Away AR poster — v1.6
 
 Scan the framed poster → a short "grand reveal" plays → the poster becomes the back wall of a 3D room.
 Left wall = Kamaji's boiler room (helpers), right wall = the palace bridge (opponents), top = Haku loop, bottom = floor.
@@ -26,3 +26,12 @@ Artwork belongs to Studio Ghibli: fine for a class/demo; get permission before p
 
 ## Translate button (eye)
 Only in the poster view (hidden on the start screen, during the reveal and on the info pages). It fades an English version of ALL the poster's Japanese lettering over the poster: studio line, tagline, cast names, director banner, title and credits. The artwork is `assets/poster_en.png` (transparent except the replaced areas).
+
+## AR mode = locked to the poster
+In camera mode the room is anchored to this one poster and drawn only inside its frame (`clip` in layout.json = extra margin around the print, in poster widths: l, r, t, b). No gyroscope panning; if the poster leaves the view the room disappears and returns when you aim back. `?noclip` shows the room unclipped. `?preview` (no camera) still lets you drag around.
+
+## Phone and laptop
+The same page works on both. The poster is recognised at any physical size (a small print or the big poster in college) because tracking uses the picture, not its size. The view sizes itself to the screen and camera of the device it is on (portrait phone, landscape laptop, resizing the window), and the ⟲ button switches between cameras (e.g. a laptop's built-in and external webcam). Needs https (GitHub Pages is) and camera permission.
+
+## Poster shown on another phone / screen
+Works the same: the room is cut to the poster picture, so black bars above/below on a phone screen stay empty. Tips: show the image full-screen at medium-high brightness, avoid glare and reflections, hold both phones steady for a second so it locks on. `clip` in layout.json is now a thin 0.04 margin around the print; try `?clip=0.15` for a wider window (e.g. the white lit frame in college).
