@@ -1,4 +1,4 @@
-# Spirited Away AR poster — v2.3
+# Spirited Away AR poster — v2.5
 
 Scan the framed poster → a short "grand reveal" plays → the poster becomes the back wall of a 3D room.
 Left wall = Kamaji's boiler room (helpers), right wall = the palace bridge (opponents), top = Haku loop, bottom = floor.
@@ -36,10 +36,16 @@ The same page works on both. The poster is recognised at any physical size (a sm
 ## Poster shown on another phone / screen
 Works the same: the room is cut to the poster picture, so black bars above/below on a phone screen stay empty. Tips: show the image full-screen at medium-high brightness, avoid glare and reflections, hold both phones steady for a second so it locks on. `clip` in layout.json is now a thin 0.04 margin around the print; try `?clip=0.15` for a wider window (e.g. the white lit frame in college).
 
-## Poster + room (v2.3)
+## Poster + room (v2.5)
 In AR your sharp poster image (`assets/poster_target.jpg`) is drawn exactly over the real poster at the same size and position, so a blurry/glary camera view of the poster (e.g. on a screen) is replaced. The room around it is large again (`box` in layout.json). Not clipped by default; add `?clip=0.1` to cut the view to the poster + a margin, or `?realposter` to keep the camera's view of the real poster instead of the sharp copy.
 
 Cache: every file is now loaded with ?v=2.1, so phones fetch fresh copies. The start screen shows "version 2.1"; if it shows anything else, the old files are still being served. Add ?debug to the URL to see tracking status on screen.
 
-## v2.3
+## v2.5
 Room: depth 2.0, front 4.0 wide, front height = poster height (1.425), so the room is wide and exactly as tall as the poster. The digital poster (assets/poster_target.jpg) is drawn over the real one; add ?realposter to show the camera's own view instead.
+
+## v2.5
+Painting-style room: poster = far wall (about 40% of the opening), left = boiler room, right = palace, floor = wood, ceiling = Haku. Pose smoothing added (`?smooth=0.22`; lower = smoother but laggier, e.g. 0.12; higher = snappier).
+
+## v2.5
+All four walls now show the WHOLE picture (`full: true` per wall in layout.json) instead of a cropped part; depth reduced to 1.6 so the picture proportions stay natural.

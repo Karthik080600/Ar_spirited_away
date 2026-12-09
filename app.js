@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { buildBox } from './scene.js?v=2.3';
-import { playReveal } from './reveal.js?v=2.3';
-import { initInfo, openInfo, isOpen as infoOpen } from './info.js?v=2.3';
+import { buildBox } from './scene.js?v=2.5';
+import { playReveal } from './reveal.js?v=2.5';
+import { initInfo, openInfo, isOpen as infoOpen } from './info.js?v=2.5';
 
 const $ = id => document.getElementById(id);
 const show = (id, on = true) => $(id).classList.toggle('hidden', !on);
@@ -24,7 +24,7 @@ function fadeMusic() {                   // smooth fade toward the wanted level
 }
 const duck = on => { audio.ducked = !!on; fadeMusic(); };      // a video with sound is playing -> music steps aside
 let curWorld, lite = false, camSwitch = null;
-const VERSION = '2.3';
+const VERSION = '2.5';
 const isDesktop = !matchMedia('(pointer: coarse)').matches;
 
 const setMsg = m => ($('loadMsg').textContent = m);
@@ -152,12 +152,15 @@ async function startAR(motionOK) {
   }
   try {
     const mindar = new MindARThree({ container: stage, imageTargetSrc: targetURL, maxTrack: 1,
-      filterMinCF: 0.001, filterBeta: 1000, missTolerance: 2, warmupTolerance: 5, uiLoading: 'no', uiScanning: 'no', uiError: 'no' });
+      filterMinCF: 0.0005, filterBeta: 200, missTolerance: 2, warmupTolerance: 5, uiLoading: 'no', uiScanning: 'no', uiError: 'no' });
     const { renderer, scene, camera } = mindar;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     camSwitch = () => mindar.switchCamera();
     const anchor = mindar.addAnchor(0);
-    world.root.visible = false; anchor.group.add(world.root);      // child of the tracked anchor: sticks to the poster, hides when it is lost
+    world.root.visible = false; world.root.matrixAutoUpdate = true; scene.add(world.root);
+    // extra low-pass on the tracked pose: removes hand-shake jitter, still follows quickly when you really move
+    const sm = { p: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3(), tp: new THREE.Vector3(), tq: new THREE.Quaternion(), ts: new THREE.Vector3(), init: false };
+    const smoothK = parseFloat(params.get('smooth')) || 0.22;
     let found = false, wasFound = false;
     anchor.onTargetFound = () => { found = true; };
     anchor.onTargetLost = () => { found = false; };
@@ -170,6 +173,11 @@ async function startAR(motionOK) {
     renderer.setAnimationLoop(() => {
       if (dbg) dbg.textContent = `v${VERSION}\nfound ${found}\nposterPlane ${!params.has('realposter')}\nroot.visible ${world.root.visible}\nclip ${params.get('clip') || 'off'}`;
       if (found) {
+        anchor.group.matrix.decompose(sm.tp, sm.tq, sm.ts);
+        if (!wasFound || !sm.init) { sm.p.copy(sm.tp); sm.q.copy(sm.tq); sm.s.copy(sm.ts); sm.init = true; }
+        else { const d = sm.p.distanceTo(sm.tp) / Math.max(sm.s.x, 1e-6), k = Math.min(1, smoothK + d * 1.5);   // far jump -> follow faster
+          sm.p.lerp(sm.tp, k); sm.q.slerp(sm.tq, k); sm.s.lerp(sm.ts, k); }
+        world.root.position.copy(sm.p); world.root.quaternion.copy(sm.q); world.root.scale.copy(sm.s);
         if (!wasFound) { hint(''); if (!revealed) runIntro(world); }
       } else if (wasFound) hint('Aim the camera back at the poster');
       wasFound = found; world.root.visible = found && !introRunning;

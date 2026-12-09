@@ -5,9 +5,9 @@
     "img": "assets/poster_target.jpg"
   },
   "box": {
-    "depth": 2.0,
-    "frontW": 4.0,
-    "frontH": 1.425,
+    "depth": 1.6,
+    "frontW": 2.5,
+    "frontH": 3.562,
     "dimFront": 0.55
   },
   "walls": {
@@ -18,7 +18,8 @@
         0.5,
         0.5
       ],
-      "squash": 1.0
+      "squash": 1.0,
+      "full": true
     },
     "bottom": {
       "img": "assets/bg_floor.jpg",
@@ -26,7 +27,8 @@
         0.5,
         0.5
       ],
-      "squash": 1.0
+      "squash": 1.0,
+      "full": true
     },
     "left": {
       "img": "assets/bg_boiler.jpg",
@@ -63,7 +65,8 @@
           0.38,
           0.16
         ]
-      ]
+      ],
+      "full": true
     },
     "right": {
       "img": "assets/bg_palace.jpg",
@@ -71,8 +74,9 @@
         0.5,
         0.47
       ],
-      "squash": 0.8,
-      "fx": "palace"
+      "squash": 1.0,
+      "fx": "palace",
+      "full": true
     }
   },
   "music": "assets/music.mp3",
@@ -80,90 +84,90 @@
     {
       "name": "No-Face",
       "img": "assets/noface.png",
-      "h": 1.1,
-      "x": -0.406,
-      "z": 0.467,
+      "h": 0.88,
+      "x": -0.286,
+      "z": 0.281,
       "line": "…ah… ah…",
       "audio": "assets/voice/noface.mp3"
     },
     {
       "name": "Kamaji",
       "img": "assets/kamaji.png",
-      "h": 0.825,
-      "x": -0.826,
-      "z": 1.2,
+      "h": 0.66,
+      "x": -0.35,
+      "z": 0.72,
       "line": "Six arms, and still not enough hands!",
       "audio": "assets/voice/kamaji.mp3"
     },
     {
       "name": "Lin",
       "img": "assets/lin.png",
-      "h": 0.825,
-      "x": -0.941,
-      "z": 1.733,
+      "h": 0.66,
+      "x": -0.49,
+      "z": 1.039,
       "line": "Keep up! The bathhouse never sleeps.",
       "audio": "assets/voice/lin.mp3"
     },
     {
       "name": "Haku",
       "img": "assets/haku_human.png",
-      "h": 0.99,
-      "x": -1.36,
-      "z": 1.867,
+      "h": 0.792,
+      "x": -0.697,
+      "z": 1.12,
       "line": "Stay close. I'll show you the way.",
       "audio": "assets/voice/haku.mp3"
     },
     {
       "name": "Three Heads",
       "img": "assets/heads.png",
-      "h": 0.682,
-      "x": 0.475,
-      "z": 0.4,
+      "h": 0.546,
+      "x": 0.346,
+      "z": 0.24,
       "line": "Hmph. We bounce. We watch.",
       "audio": "assets/voice/threeheads.mp3"
     },
     {
       "name": "Oshira-sama",
       "img": "assets/oshira.png",
-      "h": 0.935,
-      "x": 0.792,
-      "z": 1.0,
+      "h": 0.748,
+      "x": 0.446,
+      "z": 0.6,
       "line": "Mmm… what a long journey.",
       "audio": "assets/voice/oshirasama.mp3"
     },
     {
       "name": "Yubaba",
       "img": "assets/yubaba.png",
-      "h": 0.935,
-      "x": 0.96,
-      "z": 1.6,
+      "h": 0.748,
+      "x": 0.378,
+      "z": 0.96,
       "line": "A contract is a contract. Sign here.",
       "audio": "assets/voice/yubaba.mp3"
     },
     {
       "name": "Frog",
       "img": "assets/frog.png",
-      "h": 0.33,
-      "x": 0.217,
-      "z": 0.6,
+      "h": 0.264,
+      "x": 0.145,
+      "z": 0.36,
       "line": "Gwaa! Another guest for the bathhouse.",
       "audio": "assets/voice/frog.mp3"
     },
     {
       "name": "Boh",
       "img": "assets/boh.png",
-      "h": 0.66,
-      "x": 0.734,
-      "z": 1.893,
+      "h": 0.528,
+      "x": 0.375,
+      "z": 1.135,
       "line": "Play with me!",
       "audio": "assets/voice/boh.mp3"
     },
     {
       "name": "Yellow chick",
       "img": "assets/chick.png",
-      "h": 0.44,
-      "x": 1.363,
-      "z": 1.933,
+      "h": 0.352,
+      "x": 0.693,
+      "z": 1.16,
       "line": "Peep peep!",
       "audio": "assets/voice/yellowchick.mp3"
     }

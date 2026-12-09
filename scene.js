@@ -99,7 +99,7 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
     const map = await loadTex(cfg.img, useFx);
     let aspectImg = map.image.width / map.image.height;
     if (cfg.video) aspectImg = 16 / 9;
-    const rect = coverRect(aspectImg, w.aspect * (cfg.squash ?? 1), cfg.focus || [0.5, 0.5]); wallRect[name] = rect;
+    const rect = cfg.full ? [0, 1, 0, 1] : coverRect(aspectImg, w.aspect * (cfg.squash ?? 1), cfg.focus || [0.5, 0.5]); wallRect[name] = rect;   // full = the whole picture, stretched to the wall (nothing cropped)
     const m = gridMesh(w.P, rect, map, shade); m.name = 'wall-' + name;
     if (useFx) {   // flame flicker / tree sway driven by colour masks, all in one cheap fragment shader
       const mat = new THREE.ShaderMaterial({
@@ -228,7 +228,7 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
     x.fillText(txt, 160, 78); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   };
   const hwAt = z => W0 / 2 + (W1 - W0) / 2 * (z / D);
-  const spriteSpots = [[-0.45, 1.05], [0, 1.05], [0.45, 1.05], [-0.45, 1.45], [0, 1.45], [0.45, 1.45]];
+  const spriteSpots = [[-0.4, 0.65], [0, 0.65], [0.4, 0.65], [-0.4, 0.95], [0, 0.95], [0.4, 0.95]];
   const SPR = [];
   const sootAspect = sootTex.image.width / sootTex.image.height, SH = 0.24, BW = 0.42, BH = BW * 150 / 320;
   BOARDS.forEach((b, i) => {
