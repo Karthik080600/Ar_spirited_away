@@ -148,7 +148,7 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
     }
   }
 
-  if (withPoster) {   // stand-in for the physical poster when there is no tracking (preview / placement mode)
+  if (withPoster) {   // sharp copy of the poster, drawn exactly over the real one (also the stand-in in preview mode)
     const map = await loadTex(L.poster.img);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(W0, H0), new THREE.MeshBasicMaterial({ map, toneMapped: false }));
     m.position.z = 0.001; inner.add(m); tick();
@@ -228,19 +228,19 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
     x.fillText(txt, 160, 78); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   };
   const hwAt = z => W0 / 2 + (W1 - W0) / 2 * (z / D);
-  const spriteSpots = [[-0.24, 0.2], [0, 0.2], [0.24, 0.2], [-0.24, 0.36], [0, 0.36], [0.24, 0.36]];
+  const spriteSpots = [[-0.34, 0.8], [0, 0.8], [0.34, 0.8], [-0.34, 1.1], [0, 1.1], [0.34, 1.1]];
   const SPR = [];
-  const sootAspect = sootTex.image.width / sootTex.image.height, SH = 0.12, BW = 0.22, BH = BW * 150 / 320;
+  const sootAspect = sootTex.image.width / sootTex.image.height, SH = 0.2, BW = 0.34, BH = BW * 150 / 320;
   BOARDS.forEach((b, i) => {
     const g = new THREE.Group(); g.visible = false; inner.add(g);
     const body = new THREE.Mesh(new THREE.PlaneGeometry(SH * sootAspect, SH), new THREE.MeshBasicMaterial({ map: sootTex, transparent: true, alphaTest: 0.06, toneMapped: false }));
     body.position.y = SH / 2;
-    const stick = new THREE.Mesh(new THREE.PlaneGeometry(0.008, 0.05), new THREE.MeshBasicMaterial({ color: 0x5a2e14, toneMapped: false })); stick.position.y = SH + 0.015;
+    const stick = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.1), new THREE.MeshBasicMaterial({ color: 0x5a2e14, toneMapped: false })); stick.position.y = SH + 0.03;
     const board = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), new THREE.MeshBasicMaterial({ map: boardTex(b.t, !!b.page), transparent: true, toneMapped: false }));
-    board.position.y = SH + 0.035 + BH / 2; board.position.z = 0.004;
-    const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.05), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
+    board.position.y = SH + 0.08 + BH / 2; board.position.z = 0.004;
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.08), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false }));
     sh.rotation.x = -Math.PI / 2 + slope; sh.position.set(0, 0.004, 0.004);
-    const pad = new THREE.Mesh(new THREE.PlaneGeometry(BW * 1.15, BH + SH + 0.06), new THREE.MeshBasicMaterial({ visible: false })); pad.position.y = (BH + SH + 0.06) / 2; pad.position.z = 0.01;
+    const pad = new THREE.Mesh(new THREE.PlaneGeometry(BW * 1.15, BH + SH + 0.12), new THREE.MeshBasicMaterial({ visible: false })); pad.position.y = (BH + SH + 0.12) / 2; pad.position.z = 0.01;
     g.add(sh, body, stick, board, pad);
     pad.userData.page = b.page || null; pad.userData.sprite = i;
     SPR.push({ g, body, board, pad, i, page: b.page, state: 'off', t0: 0, from: null, to: null, dur: 2, hop: -10 });
@@ -269,12 +269,12 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
         if (dtk < 0) { k.g.visible = false; continue; }
         k.g.visible = true; const u = Math.min(1, dtk / k.dur), e = u * u * (3 - 2 * u);
         const x = k.from[0] + (k.to[0] - k.from[0]) * e, z = k.from[1] + (k.to[1] - k.from[1]) * e;
-        sprPlace(k, x, z); const run = u < 1 ? Math.abs(Math.sin(dtk * 14)) * 0.025 : 0; k.g.position.y += run;
+        sprPlace(k, x, z); const run = u < 1 ? Math.abs(Math.sin(dtk * 14)) * 0.05 : 0; k.g.position.y += run;
         k.board.rotation.z = u < 1 ? Math.sin(dtk * 14) * 0.08 : 0;
         if (u >= 1) { if (k.state === 'in') { k.state = 'on'; hit.push(k.pad); } else { k.state = 'off'; k.g.visible = false; } }
       } else {
-        const since = t - k.hop, bounce = since >= 0 && since < 0.5 ? Math.sin(since / 0.5 * Math.PI) * 0.05 : 0;
-        sprPlace(k, k.to[0], k.to[1]); k.g.position.y += Math.abs(Math.sin(t * 2.2 + k.i)) * 0.006 + bounce;
+        const since = t - k.hop, bounce = since >= 0 && since < 0.5 ? Math.sin(since / 0.5 * Math.PI) * 0.1 : 0;
+        sprPlace(k, k.to[0], k.to[1]); k.g.position.y += Math.abs(Math.sin(t * 2.2 + k.i)) * 0.012 + bounce;
         k.board.rotation.z = Math.sin(t * 1.5 + k.i) * 0.03;
       }
       k.g.rotation.y = Math.max(-0.5, Math.min(0.5, Math.atan2(camLocal.x - k.g.position.x, Math.max(camLocal.z - k.g.position.z, 0.3))));

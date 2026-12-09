@@ -142,7 +142,7 @@ async function startAR(motionOK) {
   show('start', false); show('loading'); setMsg('Loading scene…');
   let world, targetURL, MindARThree;
   try {
-    world = await buildBox(L, { onProgress: p => setMsg(`Loading scene… ${Math.round(p * 100)}%`) });
+    world = await buildBox(L, { withPoster: !params.has('realposter'), onProgress: p => setMsg(`Loading scene… ${Math.round(p * 100)}%`) });
     world.startVideos(); targetURL = await getTargetURL();
     ({ MindARThree } = await import('mindar-image-three'));
   } catch (e) {
@@ -162,7 +162,7 @@ async function startAR(motionOK) {
     anchor.onTargetLost = () => { found = false; };
     await mindar.start();
     show('loading', false); hint(isDesktop ? 'Hold the poster up to your webcam — or use the ⟲ button to pick another camera' : 'Point the camera at the poster inside its frame');
-    const cm = parseFloat(params.get('clip')); world.setClip(params.has('noclip') ? null : isFinite(cm) ? { l: cm, r: cm, t: cm, b: cm } : L.clip || { l: 0.12, r: 0.12, t: 0.15, b: 0.15 });   // the room only shows inside the frame
+    const cm = parseFloat(params.get('clip')); world.setClip(isFinite(cm) ? { l: cm, r: cm, t: cm, b: cm } : L.clip || null);   // the room only shows inside the frame
     enableTap(renderer.domElement, camera, world);
     // Locked to this poster only: no gyroscope hand-off, no free panning. If the poster leaves the view the room disappears.
     renderer.setAnimationLoop(() => {
