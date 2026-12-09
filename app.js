@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { buildBox } from './scene.js';
-import { playReveal } from './reveal.js';
-import { initInfo, openInfo, isOpen as infoOpen } from './info.js';
+import { buildBox } from './scene.js?v=2.3';
+import { playReveal } from './reveal.js?v=2.3';
+import { initInfo, openInfo, isOpen as infoOpen } from './info.js?v=2.3';
 
 const $ = id => document.getElementById(id);
 const show = (id, on = true) => $(id).classList.toggle('hidden', !on);
@@ -24,6 +24,7 @@ function fadeMusic() {                   // smooth fade toward the wanted level
 }
 const duck = on => { audio.ducked = !!on; fadeMusic(); };      // a video with sound is playing -> music steps aside
 let curWorld, lite = false, camSwitch = null;
+const VERSION = '2.3';
 const isDesktop = !matchMedia('(pointer: coarse)').matches;
 
 const setMsg = m => ($('loadMsg').textContent = m);
@@ -165,7 +166,9 @@ async function startAR(motionOK) {
     const cm = parseFloat(params.get('clip')); world.setClip(isFinite(cm) ? { l: cm, r: cm, t: cm, b: cm } : L.clip || null);   // the room only shows inside the frame
     enableTap(renderer.domElement, camera, world);
     // Locked to this poster only: no gyroscope hand-off, no free panning. If the poster leaves the view the room disappears.
+    const dbg = params.has('debug') ? Object.assign(document.body.appendChild(document.createElement('pre')), { style: 'position:fixed;left:8px;top:60px;z-index:99;color:#0f0;font:12px monospace;background:#0008;padding:6px;margin:0;pointer-events:none' }) : null;
     renderer.setAnimationLoop(() => {
+      if (dbg) dbg.textContent = `v${VERSION}\nfound ${found}\nposterPlane ${!params.has('realposter')}\nroot.visible ${world.root.visible}\nclip ${params.get('clip') || 'off'}`;
       if (found) {
         if (!wasFound) { hint(''); if (!revealed) runIntro(world); }
       } else if (wasFound) hint('Aim the camera back at the poster');

@@ -228,9 +228,9 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
     x.fillText(txt, 160, 78); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   };
   const hwAt = z => W0 / 2 + (W1 - W0) / 2 * (z / D);
-  const spriteSpots = [[-0.34, 0.8], [0, 0.8], [0.34, 0.8], [-0.34, 1.1], [0, 1.1], [0.34, 1.1]];
+  const spriteSpots = [[-0.45, 1.05], [0, 1.05], [0.45, 1.05], [-0.45, 1.45], [0, 1.45], [0.45, 1.45]];
   const SPR = [];
-  const sootAspect = sootTex.image.width / sootTex.image.height, SH = 0.2, BW = 0.34, BH = BW * 150 / 320;
+  const sootAspect = sootTex.image.width / sootTex.image.height, SH = 0.24, BW = 0.42, BH = BW * 150 / 320;
   BOARDS.forEach((b, i) => {
     const g = new THREE.Group(); g.visible = false; inner.add(g);
     const body = new THREE.Mesh(new THREE.PlaneGeometry(SH * sootAspect, SH), new THREE.MeshBasicMaterial({ map: sootTex, transparent: true, alphaTest: 0.06, toneMapped: false }));
