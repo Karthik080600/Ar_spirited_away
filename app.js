@@ -162,7 +162,7 @@ async function startAR(motionOK) {
     anchor.onTargetLost = () => { found = false; };
     await mindar.start();
     show('loading', false); hint(isDesktop ? 'Hold the poster up to your webcam — or use the ⟲ button to pick another camera' : 'Point the camera at the poster inside its frame');
-    const cm = parseFloat(params.get('clip')); world.setClip(params.has('noclip') ? null : isFinite(cm) ? { l: cm, r: cm, t: cm, b: cm } : L.clip || { l: 0.04, r: 0.04, t: 0.04, b: 0.04 });   // the room only shows inside the frame
+    const cm = parseFloat(params.get('clip')); world.setClip(params.has('noclip') ? null : isFinite(cm) ? { l: cm, r: cm, t: cm, b: cm } : L.clip || { l: 0.12, r: 0.12, t: 0.15, b: 0.15 });   // the room only shows inside the frame
     enableTap(renderer.domElement, camera, world);
     // Locked to this poster only: no gyroscope hand-off, no free panning. If the poster leaves the view the room disappears.
     renderer.setAnimationLoop(() => {

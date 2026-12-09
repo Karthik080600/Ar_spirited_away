@@ -1,4 +1,4 @@
-# Spirited Away AR poster — v1.8
+# Spirited Away AR poster — v1.9
 
 Scan the framed poster → a short "grand reveal" plays → the poster becomes the back wall of a 3D room.
 Left wall = Kamaji's boiler room (helpers), right wall = the palace bridge (opponents), top = Haku loop, bottom = floor.
@@ -35,3 +35,6 @@ The same page works on both. The poster is recognised at any physical size (a sm
 
 ## Poster shown on another phone / screen
 Works the same: the room is cut to the poster picture, so black bars above/below on a phone screen stay empty. Tips: show the image full-screen at medium-high brightness, avoid glare and reflections, hold both phones steady for a second so it locks on. `clip` in layout.json is now a thin 0.04 margin around the print; try `?clip=0.15` for a wider window (e.g. the white lit frame in college).
+
+## Room size (v1.9)
+The room is now a shallow box about the size of the poster (`box` in layout.json: depth 0.4, front 1.15 x 1.7) and is cut to the poster plus a small margin (`clip`: l/r 0.12, t/b 0.15). Characters, sprites and their positions were rescaled to fit.
