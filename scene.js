@@ -230,9 +230,9 @@ export async function buildBox(L, { withPoster = false, ar = false, onProgress =
   const hwAt = z => W0 / 2 + (W1 - W0) / 2 * (z / D);
   // camera (AR) mode: one row of six boards at the front of the room, in front of every character so nobody hides them.
   // preview mode keeps the original 3 x 2 cluster.
-  const spriteSpots = ar ? [-0.9, -0.54, -0.18, 0.18, 0.54, 0.9].map(x => [x, Math.min(D - 0.2, 1.35)]) : [[-0.4, 0.65], [0, 0.65], [0.4, 0.65], [-0.4, 0.95], [0, 0.95], [0.4, 0.95]];
+  const spriteSpots = ar ? [-0.9, -0.54, -0.18, 0.18, 0.54, 0.9].map(x => [x, Math.min(D - 0.2, 1.35)]) : [[-0.34, 0.8], [0, 0.8], [0.34, 0.8], [-0.34, 1.1], [0, 1.1], [0.34, 1.1]];
   const SPR = [];
-  const sootAspect = sootTex.image.width / sootTex.image.height, SH = ar ? 0.2 : 0.24, BW = ar ? 0.34 : 0.42, BH = BW * 150 / 320;
+  const sootAspect = sootTex.image.width / sootTex.image.height, SH = 0.2, BW = 0.34, BH = BW * 150 / 320;
   BOARDS.forEach((b, i) => {
     const g = new THREE.Group(); g.visible = false; inner.add(g);
     const body = new THREE.Mesh(new THREE.PlaneGeometry(SH * sootAspect, SH), new THREE.MeshBasicMaterial({ map: sootTex, transparent: true, alphaTest: 0.06, toneMapped: false }));

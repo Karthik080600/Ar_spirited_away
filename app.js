@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { buildBox } from './scene.js?v=2.7';
-import { playReveal } from './reveal.js?v=2.7';
-import { initInfo, openInfo, isOpen as infoOpen } from './info.js?v=2.7';
+import { buildBox } from './scene.js?v=2.8';
+import { playReveal } from './reveal.js?v=2.8';
+import { initInfo, openInfo, isOpen as infoOpen } from './info.js?v=2.8';
 
 const $ = id => document.getElementById(id);
 const show = (id, on = true) => $(id).classList.toggle('hidden', !on);
@@ -24,7 +24,7 @@ function fadeMusic() {                   // smooth fade toward the wanted level
 }
 const duck = on => { audio.ducked = !!on; fadeMusic(); };      // a video with sound is playing -> music steps aside
 let curWorld, lite = false, camSwitch = null;
-const VERSION = '2.7';
+const VERSION = '2.8';
 const isDesktop = !matchMedia('(pointer: coarse)').matches;
 
 const setMsg = m => ($('loadMsg').textContent = m);
@@ -65,11 +65,14 @@ function speak(c) {
     v.onended = restore; v.onerror = restore; v.play().catch(restore);
   }
 }
-function enableTap(el, camera, world) {
+function enableTap(el, camera, world, { global = false, canTap = null } = {}) {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let sx = 0, sy = 0, st = 0;
-  el.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; st = performance.now(); });
-  el.addEventListener('pointerup', e => {
-    if (!world.root.visible || (world.root.parent && !world.root.parent.visible)) return;
+  const target = global ? document : el;     // camera mode listens on the whole page so no overlay or MindAR element can swallow the tap
+  const skip = e => global && e.target && e.target.closest && e.target.closest('button, a, input, #info, .screen:not(.hidden), .caption');
+  target.addEventListener('pointerdown', e => { if (skip(e)) return; sx = e.clientX; sy = e.clientY; st = performance.now(); }, global);
+  target.addEventListener('pointerup', e => {
+    if (skip(e)) return;
+    if (canTap ? !canTap() : (!world.root.visible || (world.root.parent && !world.root.parent.visible))) return;
     if (Math.hypot(e.clientX - sx, e.clientY - sy) > 10 || performance.now() - st > 600) return;   // a drag, not a tap
     const r = el.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -173,7 +176,7 @@ async function startAR(motionOK) {
   }
   try {
     const mindar = new MindARThree({ container: stage, imageTargetSrc: targetURL, maxTrack: 1,
-      filterMinCF: 0.0005, filterBeta: 200, missTolerance: 2, warmupTolerance: 5, uiLoading: 'no', uiScanning: 'no', uiError: 'no' });
+      filterMinCF: 0.0005, filterBeta: 200, missTolerance: 5, warmupTolerance: 5, uiLoading: 'no', uiScanning: 'no', uiError: 'no' });
     const { renderer, scene, camera } = mindar;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     camSwitch = () => mindar.switchCamera();
@@ -188,12 +191,14 @@ async function startAR(motionOK) {
     await mindar.start();
     show('loading', false); hint(isDesktop ? 'Hold the poster up to your webcam — or use the ⟲ button to pick another camera' : 'Point the camera at the poster inside its frame');
     const cm = parseFloat(params.get('clip')); world.setClip(isFinite(cm) ? { l: cm, r: cm, t: cm, b: cm } : L.clip || null);   // the room only shows inside the frame
-    enableTap(renderer.domElement, camera, world);
+    let lastFoundAt = -9;
+    enableTap(renderer.domElement, camera, world, { global: true, canTap: () => revealed && !introRunning && (found || now() - lastFoundAt < 0.8) });
     // Locked to this poster only: no gyroscope hand-off, no free panning. If the poster leaves the view the room disappears.
     const dbg = params.has('debug') ? Object.assign(document.body.appendChild(document.createElement('pre')), { style: 'position:fixed;left:8px;top:60px;z-index:99;color:#0f0;font:12px monospace;background:#0008;padding:6px;margin:0;pointer-events:none' }) : null;
     renderer.setAnimationLoop(() => {
       if (dbg) dbg.textContent = `v${VERSION}\nfound ${found}\nposterPlane ${!params.has('realposter')}\nroot.visible ${world.root.visible}\nclip ${params.get('clip') || 'off'}`;
       if (found) {
+        lastFoundAt = now();
         anchor.group.matrix.decompose(sm.tp, sm.tq, sm.ts);
         if (!wasFound || !sm.init) { sm.p.copy(sm.tp); sm.q.copy(sm.tq); sm.s.copy(sm.ts); sm.init = true; }
         else { const d = sm.p.distanceTo(sm.tp) / Math.max(sm.s.x, 1e-6), k = Math.min(1, smoothK + d * 1.5);   // far jump -> follow faster
@@ -221,7 +226,8 @@ async function startPlacement({ camera: useCam, motionOK }) {
   const cam = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.05, 60);
   const scene = new THREE.Scene();
   let world;
-  try { world = await buildBox(L, { withPoster: true, onProgress: p => setMsg(`Loading scene… ${Math.round(p * 100)}%`) }); }
+  let LP = L; try { LP = Object.assign({}, L, await (await fetch('layout.preview.json?v=' + VERSION)).json()); } catch (e) { console.warn('layout.preview.json missing, using layout.json', e); }
+  try { world = await buildBox(LP, { withPoster: true, onProgress: p => setMsg(`Loading scene… ${Math.round(p * 100)}%`) }); }
   catch (e) { return fail('Could not load the scene images: ' + e.message); }
   world.startVideos(); let dist = 2.1; world.root.position.set(0, 0, -dist); scene.add(world.root);
   if (useCam) {
