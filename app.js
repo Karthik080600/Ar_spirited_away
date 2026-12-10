@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { buildBox } from './scene.js?v=2.6';
-import { playReveal } from './reveal.js?v=2.6';
-import { initInfo, openInfo, isOpen as infoOpen } from './info.js?v=2.6';
+import { buildBox } from './scene.js?v=2.7';
+import { playReveal } from './reveal.js?v=2.7';
+import { initInfo, openInfo, isOpen as infoOpen } from './info.js?v=2.7';
 
 const $ = id => document.getElementById(id);
 const show = (id, on = true) => $(id).classList.toggle('hidden', !on);
@@ -24,7 +24,7 @@ function fadeMusic() {                   // smooth fade toward the wanted level
 }
 const duck = on => { audio.ducked = !!on; fadeMusic(); };      // a video with sound is playing -> music steps aside
 let curWorld, lite = false, camSwitch = null;
-const VERSION = '2.6';
+const VERSION = '2.7';
 const isDesktop = !matchMedia('(pointer: coarse)').matches;
 
 const setMsg = m => ($('loadMsg').textContent = m);
@@ -75,11 +75,31 @@ function enableTap(el, camera, world) {
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     world.root.updateMatrixWorld(true); ray.setFromCamera(ndc, camera);
     const hits = ray.intersectObjects(world.hit, false);
-    const h = hits.find(x => x.object.userData.sprite != null) || hits[0];     // a sign board wins over a character behind it
-    if (h) {
-      const u = h.object.userData;
+    let h = hits.find(x => x.object.userData.sprite != null) || hits[0];     // a sign board wins over a character behind it
+    let u = h && h.object.userData;
+    if (!u || u.sprite == null) {    // backup: tap close to a board's centre on the screen (does not depend on exact ray maths)
+      let best = null, bd = 60; const v = new THREE.Vector3();
+      for (const o of world.hit) {
+        if (o.userData.sprite == null) continue;
+        o.getWorldPosition(v); v.project(camera);
+        const px = (v.x + 1) / 2 * r.width + r.left, py = (1 - v.y) / 2 * r.height + r.top, d = Math.hypot(px - e.clientX, py - e.clientY);
+        if (v.z < 1 && d < bd) { bd = d; best = o.userData; }
+      }
+      if (best) u = best;
+    }
+    if (params.has('debug')) toast(`tap: ${hits.length} hits, ${u ? (u.char ? 'char ' + u.char.name : 'board ' + u.sprite) : 'nothing'}`, 1500);
+    if (u) {
       if (u.char) { world.poke(u.char, now()); speak(u.char); }
-      else if (u.sprite != null) { world.sprHop(u.sprite); if (u.page) { world.dismissSprites(); setTimeout(() => openInfo(u.page, { lite }), 250); } }
+      else if (u.sprite != null) {
+        world.sprHop(u.sprite);
+        if (u.page) {
+          world.dismissSprites();
+          setTimeout(async () => {
+            try { if (!(await openInfo(u.page, { lite }))) toast('Info pages could not load (assets/info/data.json missing?)', 6000); }
+            catch (err) { console.error(err); toast('Info page error: ' + (err && err.message || err), 6000); }
+          }, 250);
+        }
+      }
     }
   });
 }

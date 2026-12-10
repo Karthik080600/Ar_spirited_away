@@ -222,8 +222,10 @@ export async function initInfo(h) {
   hooks = h || {}; root = document.getElementById('info'); th = document.getElementById('th');
   try { DATA = await (await fetch('assets/info/data.json')).json(); } catch (e) { console.warn('info data missing', e); }
 }
-export function openInfo(key, opts = {}) {
-  if (!DATA || !PAGES[key]) return false;
+export async function openInfo(key, opts = {}) {
+  if (!DATA) { try { DATA = await (await fetch('assets/info/data.json?r=' + Date.now())).json(); } catch (e) { console.warn('info data missing', e); } }
+  if (!root) { root = document.getElementById('info'); th = document.getElementById('th'); }
+  if (!DATA || !PAGES[key] || !root) return false;
   current = key; root.classList.remove('hidden'); th.classList.remove('rot');
   build(key, opts); koiWall.start && koiWall.start(); hooks.opened && hooks.opened(key);
   return true;
