@@ -64,7 +64,7 @@ function gridMesh(P, rect, map, shade, n = 18, nv = n, matOpts = {}) {
   return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map, vertexColors: true, side: THREE.DoubleSide, toneMapped: false, ...matOpts }));
 }
 
-export async function buildBox(L, { withPoster = false, onProgress = () => {} } = {}) {
+export async function buildBox(L, { withPoster = false, ar = false, onProgress = () => {} } = {}) {
   const W0 = L.poster.w, H0 = L.poster.h, D = L.box.depth, W1 = L.box.frontW, H1 = L.box.frontH;
   const dim = L.box.dimFront ?? 0.55;
   const shade = z => 1 - (1 - dim) * Math.max(0, Math.min(1, z / D));
@@ -228,9 +228,11 @@ export async function buildBox(L, { withPoster = false, onProgress = () => {} } 
     x.fillText(txt, 160, 78); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   };
   const hwAt = z => W0 / 2 + (W1 - W0) / 2 * (z / D);
-  const spriteSpots = [[-0.4, 0.65], [0, 0.65], [0.4, 0.65], [-0.4, 0.95], [0, 0.95], [0.4, 0.95]];
+  // camera (AR) mode: one row of six boards at the front of the room, in front of every character so nobody hides them.
+  // preview mode keeps the original 3 x 2 cluster.
+  const spriteSpots = ar ? [-0.9, -0.54, -0.18, 0.18, 0.54, 0.9].map(x => [x, Math.min(D - 0.2, 1.35)]) : [[-0.4, 0.65], [0, 0.65], [0.4, 0.65], [-0.4, 0.95], [0, 0.95], [0.4, 0.95]];
   const SPR = [];
-  const sootAspect = sootTex.image.width / sootTex.image.height, SH = 0.24, BW = 0.42, BH = BW * 150 / 320;
+  const sootAspect = sootTex.image.width / sootTex.image.height, SH = ar ? 0.2 : 0.24, BW = ar ? 0.34 : 0.42, BH = BW * 150 / 320;
   BOARDS.forEach((b, i) => {
     const g = new THREE.Group(); g.visible = false; inner.add(g);
     const body = new THREE.Mesh(new THREE.PlaneGeometry(SH * sootAspect, SH), new THREE.MeshBasicMaterial({ map: sootTex, transparent: true, alphaTest: 0.06, toneMapped: false }));

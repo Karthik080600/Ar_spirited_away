@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { buildBox } from './scene.js?v=2.5';
-import { playReveal } from './reveal.js?v=2.5';
-import { initInfo, openInfo, isOpen as infoOpen } from './info.js?v=2.5';
+import { buildBox } from './scene.js?v=2.6';
+import { playReveal } from './reveal.js?v=2.6';
+import { initInfo, openInfo, isOpen as infoOpen } from './info.js?v=2.6';
 
 const $ = id => document.getElementById(id);
 const show = (id, on = true) => $(id).classList.toggle('hidden', !on);
@@ -24,7 +24,7 @@ function fadeMusic() {                   // smooth fade toward the wanted level
 }
 const duck = on => { audio.ducked = !!on; fadeMusic(); };      // a video with sound is playing -> music steps aside
 let curWorld, lite = false, camSwitch = null;
-const VERSION = '2.5';
+const VERSION = '2.6';
 const isDesktop = !matchMedia('(pointer: coarse)').matches;
 
 const setMsg = m => ($('loadMsg').textContent = m);
@@ -74,7 +74,8 @@ function enableTap(el, camera, world) {
     const r = el.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     world.root.updateMatrixWorld(true); ray.setFromCamera(ndc, camera);
-    const h = ray.intersectObjects(world.hit, false)[0];
+    const hits = ray.intersectObjects(world.hit, false);
+    const h = hits.find(x => x.object.userData.sprite != null) || hits[0];     // a sign board wins over a character behind it
     if (h) {
       const u = h.object.userData;
       if (u.char) { world.poke(u.char, now()); speak(u.char); }
@@ -143,7 +144,7 @@ async function startAR(motionOK) {
   show('start', false); show('loading'); setMsg('Loading scene…');
   let world, targetURL, MindARThree;
   try {
-    world = await buildBox(L, { withPoster: !params.has('realposter'), onProgress: p => setMsg(`Loading scene… ${Math.round(p * 100)}%`) });
+    world = await buildBox(L, { withPoster: !params.has('realposter'), ar: true, onProgress: p => setMsg(`Loading scene… ${Math.round(p * 100)}%`) });
     world.startVideos(); targetURL = await getTargetURL();
     ({ MindARThree } = await import('mindar-image-three'));
   } catch (e) {
